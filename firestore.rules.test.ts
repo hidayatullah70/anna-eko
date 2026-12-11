@@ -6,20 +6,11 @@
 
 export const DIRTY_DOZEN_PAYLOADS = [
   {
-    name: '01_unauthenticated_create',
-    path: 'wishes/wish_unauth_1',
-    operation: 'create',
+    name: '01_unauthenticated_delete',
+    path: 'wishes/wish_guest_1',
+    operation: 'delete',
     auth: null,
-    payload: {
-      guestName: 'Tamu Anonim',
-      relationship: 'Sahabat',
-      attendance: 'hadir',
-      guestCount: 2,
-      session: 'keduanya',
-      message: 'Selamat menempuh hidup baru!',
-      visibility: 'public',
-      authorId: 'anon_uid',
-    },
+    payload: null,
     expected: 'PERMISSION_DENIED',
   },
   {
@@ -31,17 +22,17 @@ export const DIRTY_DOZEN_PAYLOADS = [
     expected: 'PERMISSION_DENIED',
   },
   {
-    name: '03_author_identity_spoofing',
+    name: '03_unauthenticated_author_identity_spoofing',
     path: 'wishes/wish_spoof_author',
     operation: 'create',
-    auth: { uid: 'user_A', email: 'a@example.com', email_verified: true },
+    auth: null,
     payload: {
       guestName: 'Impostor',
       relationship: 'Sahabat',
       attendance: 'hadir',
       guestCount: 1,
       session: 'akad',
-      message: 'Spoofed authorId write',
+      message: 'Spoofed authorId write without login',
       visibility: 'public',
       authorId: 'user_B',
     },

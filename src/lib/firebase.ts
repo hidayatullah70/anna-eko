@@ -1,15 +1,38 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+
+export const HOST_ADMIN_EMAIL = 'hidayatullah.ofc@gmail.com';
+export const DRIVE_SCOPES = ['https://www.googleapis.com/auth/drive.file'];
+
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const HOST_ADMIN_EMAIL = 'hidayatullah.ofc@gmail.com';
+const driveGoogleProvider = new GoogleAuthProvider();
+DRIVE_SCOPES.forEach((scope) => driveGoogleProvider.addScope(scope));
+driveGoogleProvider.setCustomParameters({ prompt: 'select_account' });
+
+// In-memory-only OAuth access token cache (never persisted to localStorage/sessionStorage)
+let cachedDriveAccessToken: string | null = null;
+let isSigningInDrive = false;
+
+onAuthStateChanged(auth, (user: User | null) => {
+  if (!user && !isSigningInDrive) {
+    cachedDriveAccessToken = null;
+  }
+});
 
 export enum OperationType {
   CREATE = 'create',
@@ -79,6 +102,33 @@ export async function signInWithGoogle() {
   return signInWithPopup(auth, googleProvider);
 }
 
+export async function signInWithGoogleDrive(): Promise<{
+  user: User;
+  accessToken: string;
+}> {
+  try {
+    isSigningInDrive = true;
+    const result = await signInWithPopup(auth, driveGoogleProvider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    if (!credential?.accessToken) {
+      throw new Error('Gagal mendapatkan izin akses Google Drive.');
+    }
+    cachedDriveAccessToken = credential.accessToken;
+    return { user: result.user, accessToken: cachedDriveAccessToken };
+  } finally {
+    isSigningInDrive = false;
+  }
+}
+
+export function getDriveAccessToken(): string | null {
+  return cachedDriveAccessToken;
+}
+
+export function clearDriveAccessToken(): void {
+  cachedDriveAccessToken = null;
+}
+
 export async function signOutGuest() {
+  cachedDriveAccessToken = null;
   return signOut(auth);
 }

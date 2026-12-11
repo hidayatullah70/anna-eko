@@ -20,7 +20,6 @@ import {
   handleFirestoreError,
   HOST_ADMIN_EMAIL,
   OperationType,
-  signInWithGoogle,
   signOutGuest,
 } from '../lib/firebase';
 
@@ -237,18 +236,11 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
 
     setSubmitting(true);
     try {
-      let activeUser = auth.currentUser;
-      if (!activeUser) {
-        const result = await signInWithGoogle();
-        activeUser = result.user;
-      }
-      if (!activeUser || !activeUser.emailVerified) {
-        setFormError('Mohon gunakan akun Google terverifikasi untuk mengirim RSVP & ucapan.');
-        setSubmitting(false);
-        return;
-      }
+      const activeUser = auth.currentUser;
+      const verifiedUid =
+        activeUser && activeUser.emailVerified ? activeUser.uid : null;
 
-      if (editingId) {
+      if (editingId && verifiedUid) {
         const targetPath = `wishes/${editingId}`;
         try {
           await updateDoc(doc(db, 'wishes', editingId), {
@@ -277,7 +269,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             session: finalSession,
             message: cleanMessage,
             visibility: 'public',
-            authorId: activeUser.uid,
+            authorId: verifiedUid ?? 'guest',
             createdAt: serverTimestamp(),
           });
           setFormSuccess('Terima kasih atas doa restu dan konfirmasi kehadiran Anda.');
@@ -286,13 +278,8 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
           handleFirestoreError(err, OperationType.CREATE, targetPath);
         }
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      if (msg.includes('popup-closed-by-user') || msg.includes('cancelled-popup-request')) {
-        setFormError('Verifikasi Google dibatalkan. Silakan klik tombol kirim kembali jika ingin melanjutkan.');
-      } else {
-        setFormError('Gagal menyimpan RSVP & ucapan. Silakan coba beberapa saat lagi.');
-      }
+    } catch {
+      setFormError('Gagal menyimpan RSVP & ucapan. Silakan coba beberapa saat lagi.');
     } finally {
       setSubmitting(false);
     }
@@ -368,7 +355,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 <p className="text-xs text-[#6B6A66] mt-1">
                   {authReady && user
                     ? `Masuk sebagai ${user.displayName || user.email}`
-                    : 'Verifikasi 1-klik dengan akun Google saat mengirim'}
+                    : 'Kirim langsung tanpa perlu masuk akun Google'}
                 </p>
               </div>
               {authReady && user && (
@@ -527,9 +514,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                       ? 'Mengirim...'
                       : editingId
                         ? 'Simpan Perubahan'
-                        : user
-                          ? 'Kirim Ucapan & RSVP'
-                          : 'Masuk Google & Kirim'}
+                        : 'Kirim Ucapan & RSVP'}
                   </span>
                 </button>
                 {editingId && (
@@ -597,7 +582,9 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 </div>
               ) : (
                 filteredWishes.map((wish) => {
-                  const isOwner = Boolean(user && wish.authorId === user.uid);
+                  const isOwner = Boolean(
+                    user && wish.authorId !== 'guest' && wish.authorId === user.uid,
+                  );
                   const canDelete = isOwner || isHostAdmin;
 
                   return (

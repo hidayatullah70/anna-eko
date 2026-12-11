@@ -87,21 +87,24 @@ service cloud.firestore {
       allow get: if isValidId(wishId) && existing().visibility == 'public';
       allow list: if existing().visibility == 'public';
 
-      // Verified authenticated guests can submit their own RSVP & wish
-      allow create: if isVerifiedUser()
-        && isValidId(wishId)
+      // Frictionless guest RSVP & wish submission (no login required, strictly schema-validated & timestamp-locked)
+      allow create: if isValidId(wishId)
         && isValidWishRsvp(incoming())
-        && incoming().authorId == request.auth.uid
         && incoming().createdAt == request.time
-        && !('updatedAt' in incoming());
+        && !('updatedAt' in incoming())
+        && (
+          (request.auth == null && incoming().authorId == 'guest')
+          || (isVerifiedUser() && (incoming().authorId == request.auth.uid || incoming().authorId == 'guest'))
+        );
 
-      // Action-based update: author can update their own RSVP/wish content only; immutable fields locked
+      // Action-based update: only verified non-guest owner or verified host admin can update; immutable fields locked
       allow update: if isVerifiedUser()
         && isValidId(wishId)
         && isValidWishRsvp(incoming())
         && (
           (
-            existing().authorId == request.auth.uid
+            existing().authorId != 'guest'
+            && existing().authorId == request.auth.uid
             && incoming().authorId == existing().authorId
             && incoming().createdAt == existing().createdAt
             && incoming().visibility == existing().visibility
@@ -136,10 +139,10 @@ service cloud.firestore {
           )
         );
 
-      // Author or verified host admin can delete an entry
+      // Only verified non-guest owner or verified host admin can delete an entry
       allow delete: if isVerifiedUser()
         && isValidId(wishId)
-        && (existing().authorId == request.auth.uid || isAdmin());
+        && ((existing().authorId != 'guest' && existing().authorId == request.auth.uid) || isAdmin());
     }
 
     // Trusted Admin Registry (read-only for self/admin, strictly no client writes)

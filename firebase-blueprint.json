@@ -47,7 +47,7 @@
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "description": "Firebase Auth UID of the authenticated guest who submitted this entry."
+          "description": "Set to 'guest' for direct no-login guest submissions, or Firebase Auth UID when signed in."
         },
         "createdAt": {
           "type": "string",
