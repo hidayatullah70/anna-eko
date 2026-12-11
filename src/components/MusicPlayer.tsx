@@ -21,9 +21,9 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
       {panelOpen && (
-        <div className="w-72 bg-white border border-[#E4E2DD] shadow-lg p-4 text-[#141413]">
+        <div className="w-72 max-w-[calc(100vw-2rem)] bg-white border border-[#E4E2DD] shadow-lg p-4 text-[#141413]">
           <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E4E2DD]">
             <div className="min-w-0">
               <p className="text-xs text-[#6B6A66]">Latar Musik</p>
@@ -115,7 +115,7 @@ export function MusicPlayer() {
             }
           }}
           aria-label={state.isPlaying ? 'Buka kontrol musik' : 'Putar musik latar'}
-          className="w-11 h-11 rounded-full bg-[#141413] text-white shadow-md hover:bg-[#2D4739] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors flex items-center justify-center cursor-pointer"
+          className="w-11 h-11 rounded-full bg-[#141413] text-white shadow-md ring-2 ring-[#FAF9F7]/90 hover:bg-[#2D4739] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors flex items-center justify-center cursor-pointer"
         >
           {state.isPlaying ? (
             <Disc3 className="w-5 h-5 animate-spin" style={{ animationDuration: '5s' }} />

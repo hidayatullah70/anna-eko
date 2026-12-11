@@ -300,15 +300,15 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
   };
 
   return (
-    <section id="rsvp" className="py-20 lg:py-28 px-6 sm:px-10 bg-[#FAF9F7] border-t border-[#E4E2DD]">
+    <section id="rsvp" className="py-14 sm:py-20 lg:py-28 px-4 sm:px-10 bg-[#FAF9F7] border-t border-[#E4E2DD]">
       <div className="max-w-6xl mx-auto">
         {/* Section Header & Clean Unboxed Metrics */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#E4E2DD]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#E4E2DD]">
           <div className="max-w-xl">
             <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
               RSVP &amp; Buku Tamu
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl text-[#141413] leading-[1.08] text-balance">
+            <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
               Konfirmasi Kehadiran &amp; Doa Restu
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#575652] leading-relaxed">
@@ -316,36 +316,36 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             </p>
           </div>
 
-          <div className="flex items-center gap-6 sm:gap-10">
+          <div className="grid grid-cols-3 gap-3 sm:flex sm:items-center sm:gap-10">
             <div>
-              <div className="font-mono tabular-nums text-2xl sm:text-3xl font-medium text-[#141413]">
+              <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#141413] leading-none">
                 {stats.totalEntries}
               </div>
-              <div className="text-xs text-[#6B6A66] mt-0.5">Ucapan Masuk</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Ucapan Masuk</div>
             </div>
-            <div className="h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
+            <div className="hidden sm:block h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
             <div>
-              <div className="font-mono tabular-nums text-2xl sm:text-3xl font-medium text-[#2D4739]">
+              <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#2D4739] leading-none">
                 {stats.attendingEntries}
               </div>
-              <div className="text-xs text-[#6B6A66] mt-0.5">Konfirmasi Hadir</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Konfirmasi Hadir</div>
             </div>
-            <div className="h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
+            <div className="hidden sm:block h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
             <div>
-              <div className="font-mono tabular-nums text-2xl sm:text-3xl font-medium text-[#141413]">
+              <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#141413] leading-none">
                 {stats.totalGuests}
               </div>
-              <div className="text-xs text-[#6B6A66] mt-0.5">Perkiraan Tamu</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Perkiraan Tamu</div>
             </div>
           </div>
         </div>
 
         {/* Two-column Editorial Layout: Form + Live Wishes Stream */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           {/* Left: RSVP Form */}
           <div
             id="rsvp-form-card"
-            className="lg:col-span-5 bg-white border border-[#E4E2DD] p-6 sm:p-8"
+            className="lg:col-span-5 bg-white border border-[#E4E2DD] p-5 sm:p-8 min-w-0"
           >
             <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#E4E2DD]">
               <div>
@@ -411,13 +411,13 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 <span className="block text-xs font-medium text-[#141413] mb-2">
                   Konfirmasi Kehadiran
                 </span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   {(['hadir', 'ragu', 'tidak_hadir'] as AttendanceStatus[]).map((status) => (
                     <button
                       key={status}
                       type="button"
                       onClick={() => handleAttendanceChange(status)}
-                      className={`px-3 py-2.5 text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[44px] px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                         attendance === status
                           ? 'bg-[#2D4739] text-white border-[#2D4739]'
                           : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
@@ -531,13 +531,13 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
           </div>
 
           {/* Right: Live Guestbook Feed */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E4E2DD]">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 border-b border-[#E4E2DD]">
               <h3 className="font-editorial text-2xl text-[#141413]">
                 Untaian Doa Tamu
               </h3>
 
-              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6]" role="tablist" aria-label="Filter ucapan">
+              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6] max-w-full overflow-x-auto self-start sm:self-auto" role="tablist" aria-label="Filter ucapan">
                 {(
                   [
                     { key: 'all', label: 'Semua' },
@@ -552,7 +552,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                     role="tab"
                     aria-selected={filter === tab.key}
                     onClick={() => setFilter(tab.key)}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       filter === tab.key
                         ? 'bg-white text-[#141413] shadow-xs'
                         : 'text-[#575652] hover:text-[#141413]'

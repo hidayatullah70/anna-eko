@@ -47,23 +47,23 @@ export function CountdownStrip() {
       aria-label="Hitung mundur hari pernikahan"
       className="border-y border-[#E4E2DD] bg-white"
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 lg:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-10 py-7 lg:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
         <div>
-          <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium">
+          <p className="text-[11px] sm:text-xs tracking-[0.16em] text-[#2D4739] font-medium">
             Menuju Hari Bahagia
           </p>
-          <p className="mt-1 font-editorial text-2xl sm:text-3xl text-[#141413]">
+          <p className="mt-1 font-editorial text-[clamp(1.4rem,6.5vw,1.875rem)] text-[#141413] leading-snug">
             {timeLeft.passed ? 'Hari Bahagia Telah Tiba' : 'Kamis, 31 Desember 2026'}
           </p>
         </div>
 
-        <div className="grid grid-cols-4 gap-4 sm:gap-8">
+        <div className="grid grid-cols-4 gap-2 sm:gap-8">
           {blocks.map((item) => (
-            <div key={item.label} className="text-left md:text-right">
-              <div className="font-mono tabular-nums text-2xl sm:text-4xl font-medium text-[#141413] tracking-tight">
+            <div key={item.label} className="text-center md:text-right">
+              <div className="font-mono tabular-nums text-[clamp(1.4rem,6.8vw,2.25rem)] font-medium text-[#141413] tracking-tight leading-none">
                 {item.value}
               </div>
-              <div className="text-xs text-[#6B6A66] mt-0.5">{item.label}</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1">{item.label}</div>
             </div>
           ))}
         </div>

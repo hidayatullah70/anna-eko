@@ -398,18 +398,18 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
   return (
     <div className="min-h-screen bg-[#FAF9F7] text-[#141413]">
       <header className="sticky top-0 z-30 h-16 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#E4E2DD]">
-        <div className="max-w-5xl mx-auto h-full px-6 sm:px-10 flex items-center justify-between gap-6">
-          <div>
-            <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#141413] leading-none">
+        <div className="max-w-5xl mx-auto h-full px-4 sm:px-10 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#141413] leading-none truncate">
               Anna &amp; Eko
             </p>
-            <p className="text-[11px] text-[#6B6A66] mt-0.5">Panel Khusus Tuan Rumah</p>
+            <p className="text-[11px] text-[#6B6A66] mt-0.5 truncate">Panel Khusus Tuan Rumah</p>
           </div>
 
           <button
             type="button"
             onClick={() => onPreviewInvitation(recipientName.trim() || undefined)}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 sm:px-4 py-2 border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Lihat Undangan</span>
@@ -417,12 +417,12 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 sm:px-10 py-10 sm:py-14">
-        <div className="max-w-2xl pb-8 border-b border-[#E4E2DD]">
+      <main className="max-w-5xl mx-auto px-4 sm:px-10 py-8 sm:py-14">
+        <div className="max-w-2xl pb-6 sm:pb-8 border-b border-[#E4E2DD]">
           <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-2">
             Manajemen Undangan &amp; Rekap Tamu
           </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[#141413] leading-[1.08] text-balance">
+          <h1 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
             Link Tamu Eksklusif &amp; Rekap Google Drive
           </h1>
           <p className="mt-3 text-sm text-[#575652] leading-relaxed">
@@ -432,42 +432,42 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
         </div>
 
         {/* Mode Switcher */}
-        <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E4E2DD]">
+        <div className="mt-6 sm:mt-8 flex items-center gap-1 sm:gap-2 border-b border-[#E4E2DD] overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('single')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'single'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
             }`}
           >
-            <User className="w-4 h-4" />
+            <User className="w-4 h-4 shrink-0" />
             <span>Satu Tamu</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('bulk')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'bulk'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
             }`}
           >
-            <Users className="w-4 h-4" />
+            <Users className="w-4 h-4 shrink-0" />
             <span>Banyak Tamu ({bulkGuests.length})</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('rsvp')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'rsvp'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
             }`}
           >
-            <FileSpreadsheet className="w-4 h-4" />
-            <span>Rekap RSVP &amp; Google Drive ({rsvpStats.total})</span>
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
+            <span>Rekap RSVP &amp; Drive ({rsvpStats.total})</span>
           </button>
         </div>
 
