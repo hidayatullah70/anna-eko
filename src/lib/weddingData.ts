@@ -226,6 +226,16 @@ export function buildGoogleCalendarUrl(event: WeddingEventItem): string {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
+export const PUBLIC_WEDDING_URL = 'https://anna-eko-wedding.vercel.app';
+
+export function buildPersonalizedInviteUrl(baseUrl: string, guestName: string): string {
+  const cleanBase = (baseUrl.trim() || PUBLIC_WEDDING_URL).replace(/\/+$/, '');
+  const trimmed = guestName.trim();
+  if (!trimmed) return cleanBase;
+  const sep = cleanBase.includes('?') ? '&' : '?';
+  return `${cleanBase}${sep}to=${encodeURIComponent(trimmed)}`;
+}
+
 export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: string): string {
   const addressee = guestName.trim() || 'Bapak/Ibu/Saudara/i';
   return [
@@ -246,7 +256,7 @@ export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: stri
     `• *Resepsi*: Jumat, 1 Januari 2027 (11.00 – 15.00 WIB)`,
     `  Balai Sarbini Jakarta`,
     ``,
-    `Buka undangan digital interaktif kami melalui tautan berikut:`,
+    `Buka undangan digital khusus untuk Anda melalui tautan berikut:`,
     `${shareUrl}`,
     ``,
     `Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.`,

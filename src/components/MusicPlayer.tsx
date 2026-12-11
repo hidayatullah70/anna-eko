@@ -31,7 +31,7 @@ export function MusicPlayer() {
                 {state.trackLabel}
               </p>
               <p className="text-[11px] text-[#6B6A66] mt-0.5">
-                {state.mode === 'mp3' ? 'Memutar file audio MP3' : 'Aransemen Piano & Strings'}
+                {state.errorMessage ?? 'Audio MP3 · Diputar Berulang'}
               </p>
             </div>
             <button
@@ -89,7 +89,7 @@ export function MusicPlayer() {
               className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 border border-[#E4E2DD] text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5 text-[#2D4739]" />
-              <span>Muat File beautiful in white.mp3</span>
+              <span>Ganti File Musik (MP3)</span>
             </button>
           </div>
         </div>

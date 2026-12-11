@@ -63,7 +63,7 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
               </button>
               <span className="inline-flex items-center gap-2 text-xs text-[#6B6A66]">
                 <Music2 className="w-3.5 h-3.5 text-[#2D4739] shrink-0" aria-hidden="true" />
-                <span>Memutar latar musik beautiful in white.mp3</span>
+                <span>Memutar latar musik Westlife — Beautiful In White</span>
               </span>
             </div>
           </div>

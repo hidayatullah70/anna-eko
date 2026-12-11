@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { CalendarPlus, MapPin, Share2 } from 'lucide-react';
+import { CalendarPlus, Lock, MapPin } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OpeningCover } from './components/OpeningCover';
 import { MusicPlayer } from './components/MusicPlayer';
@@ -13,9 +13,11 @@ import { CountdownStrip } from './components/CountdownStrip';
 import { GallerySection } from './components/GallerySection';
 import { RsvpWishesSection } from './components/RsvpWishesSection';
 import { WeddingGiftSection } from './components/WeddingGiftSection';
-import { ShareWhatsAppModal } from './components/ShareWhatsAppModal';
+import { HostLinkGenerator } from './components/HostLinkGenerator';
+import { HostAccessModal } from './components/HostAccessModal';
 import { ResilientImage } from './components/ResilientImage';
 import { weddingAudio } from './lib/audioEngine';
+import { auth, HOST_ADMIN_EMAIL } from './lib/firebase';
 import {
   buildGoogleCalendarUrl,
   COUPLE_DATA,
@@ -26,22 +28,68 @@ import {
 function getGuestNameFromUrl(): string {
   try {
     const params = new URLSearchParams(window.location.search);
-    const raw = params.get('to') || params.get('kepada') || '';
+    const raw = params.get('to') || params.get('kepada') || params.get('nama') || '';
     return raw.trim().slice(0, 80);
   } catch {
     return '';
   }
 }
 
+function getIsAdminModeFromUrl(): boolean {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const adminParam = params.get('admin') ?? params.get('generator');
+    if (adminParam !== null && adminParam !== '0' && adminParam !== 'false') {
+      return true;
+    }
+    return window.location.hash.toLowerCase() === '#admin';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
-  const invitedGuestName = useMemo(() => getGuestNameFromUrl(), []);
+  const [invitedGuestName, setInvitedGuestName] = useState<string>(() => getGuestNameFromUrl());
+  const [isAdminMode, setIsAdminMode] = useState<boolean>(() => getIsAdminModeFromUrl());
+  const [hostGateOpen, setHostGateOpen] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
     void weddingAudio.play();
   };
+
+  const handleOpenHostPanel = () => {
+    const currentEmail = auth.currentUser?.email?.toLowerCase();
+    if (currentEmail === HOST_ADMIN_EMAIL.toLowerCase()) {
+      weddingAudio.pause();
+      setIsAdminMode(true);
+      return;
+    }
+    setHostGateOpen(true);
+  };
+
+  const handleHostVerified = () => {
+    setHostGateOpen(false);
+    weddingAudio.pause();
+    setIsAdminMode(true);
+  };
+
+  const handlePreviewFromAdmin = (previewGuestName?: string) => {
+    if (previewGuestName !== undefined) {
+      setInvitedGuestName(previewGuestName);
+    }
+    setIsAdminMode(false);
+    setIsOpened(false);
+  };
+
+  if (isAdminMode) {
+    return (
+      <ErrorBoundary>
+        <HostLinkGenerator onPreviewInvitation={handlePreviewFromAdmin} />
+      </ErrorBoundary>
+    );
+  }
 
   return (
     <ErrorBoundary>
@@ -100,14 +148,12 @@ export default function App() {
             </nav>
 
             <div className="flex items-center shrink-0">
-              <button
-                type="button"
-                onClick={() => setShareOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href="#rsvp"
+                className="inline-flex items-center justify-center px-4 py-2 bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0"
               >
-                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Bagikan WA</span>
-              </button>
+                Konfirmasi RSVP
+              </a>
             </div>
           </div>
         </header>
@@ -461,14 +507,12 @@ export default function App() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setShareOpen(true)}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#141413] text-sm font-medium hover:bg-[#EFECE6] transition-colors whitespace-nowrap cursor-pointer"
+              <a
+                href="#beranda"
+                className="inline-flex items-center justify-center px-6 py-3 border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
               >
-                <Share2 className="w-4 h-4" />
-                <span>Buat &amp; Bagikan Link WhatsApp</span>
-              </button>
+                Kembali ke Atas ↑
+              </a>
             </div>
           </div>
 
@@ -476,15 +520,32 @@ export default function App() {
             <span>
               31 Desember 2026 · Masjid At-Tien TMII · 1 Januari 2027 · Balai Sarbini Jakarta
             </span>
-            <span>Undangan Pernikahan Digital</span>
+            <div className="flex items-center gap-4">
+              <span>Undangan Pernikahan Eksklusif</span>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={handleOpenHostPanel}
+                className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/80 transition-colors cursor-pointer"
+              >
+                <Lock className="w-3 h-3" aria-hidden="true" />
+                <span>Akses Tuan Rumah</span>
+              </button>
+            </div>
           </div>
         </footer>
 
-        {/* Floating Music Controller ("beautiful in white.mp3") */}
+        {/* Floating Music Controller */}
         {isOpened && <MusicPlayer />}
 
-        {/* Personalized WhatsApp Invitation Link Modal */}
-        <ShareWhatsAppModal open={shareOpen} onClose={() => setShareOpen(false)} />
+        {/* PIN / Admin Google Verification for Host Link Generator */}
+        <HostAccessModal
+          open={hostGateOpen}
+          onClose={() => setHostGateOpen(false)}
+          onVerified={handleHostVerified}
+        />
       </div>
     </ErrorBoundary>
   );
