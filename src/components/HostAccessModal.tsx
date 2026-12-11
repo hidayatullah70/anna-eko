@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Lock, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { HOST_ADMIN_EMAIL, signInWithGoogle } from '../lib/firebase';
 
 interface HostAccessModalProps {
@@ -11,6 +12,7 @@ interface HostAccessModalProps {
 const HOST_PIN = '311226';
 
 export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalProps) {
+  const { t } = useLanguage();
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
@@ -24,7 +26,7 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
       setError(null);
       onVerified();
     } else {
-      setError('PIN tuan rumah tidak sesuai.');
+      setError(t.hostModal.errorPin);
     }
   };
 
@@ -37,10 +39,10 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
       if (email === HOST_ADMIN_EMAIL.toLowerCase()) {
         onVerified();
       } else {
-        setError('Akun Google ini bukan akun admin tuan rumah.');
+        setError(t.hostModal.errorNotAdmin);
       }
     } catch {
-      setError('Gagal masuk dengan Google. Gunakan PIN tuan rumah sebagai alternatif.');
+      setError(t.hostModal.errorGoogleFail);
     } finally {
       setAuthLoading(false);
     }
@@ -62,13 +64,13 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
           <div className="flex items-center gap-2.5">
             <Lock className="w-4 h-4 text-[#2D4739]" />
             <h3 id="host-access-title" className="font-editorial text-2xl text-[#141413]">
-              Akses Tuan Rumah
+              {t.hostModal.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup"
+            aria-label={t.hostModal.closeAria}
             className="p-1 text-[#6B6A66] hover:text-[#141413] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -76,13 +78,13 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
         </div>
 
         <p className="mt-4 text-xs text-[#575652] leading-relaxed">
-          Khusus mempelai dan panitia untuk membuat link undangan eksklusif per nama tamu.
+          {t.hostModal.desc}
         </p>
 
         <form onSubmit={handlePinSubmit} className="mt-4 space-y-3">
           <div>
             <label htmlFor="host-pin-input" className="block text-xs font-medium text-[#141413] mb-1.5">
-              PIN Tuan Rumah
+              {t.hostModal.pinLabel}
             </label>
             <input
               id="host-pin-input"
@@ -94,7 +96,7 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
                 setPin(e.target.value);
                 setError(null);
               }}
-              placeholder="Masukkan 6 digit PIN"
+              placeholder={t.hostModal.pinPlaceholder}
               className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] font-mono text-sm tracking-widest text-[#141413] focus:outline-none focus:border-[#2D4739]"
             />
           </div>
@@ -105,7 +107,7 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
             type="submit"
             className="w-full px-4 py-2.5 bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors cursor-pointer"
           >
-            Buka Panel Generator Link
+            {t.hostModal.submitBtn}
           </button>
         </form>
 
@@ -116,7 +118,7 @@ export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalPr
             onClick={() => void handleAdminGoogleLogin()}
             className="w-full px-4 py-2.5 border border-[#E4E2DD] bg-[#FAF9F7] text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors disabled:opacity-60 cursor-pointer"
           >
-            {authLoading ? 'Memverifikasi...' : 'Atau Masuk dengan Google (Admin)'}
+            {authLoading ? t.hostModal.googleLoading : t.hostModal.googleBtn}
           </button>
         </div>
       </div>

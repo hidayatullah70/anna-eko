@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { Check, Copy, CreditCard, Download, QrCode } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { BANK_ACCOUNTS } from '../lib/weddingData';
 
 export function WeddingGiftSection() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'transfer' | 'barcode'>('transfer');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const qrRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -45,20 +47,20 @@ export function WeddingGiftSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#E4E2DD]">
           <div className="max-w-xl">
             <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
-              Wedding Gift
+              {t.gift.eyebrow}
             </p>
             <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
-              Tanda Kasih Digital
+              {t.gift.title}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#575652] leading-relaxed">
-              Doa restu Anda adalah hadiah terindah bagi kami. Namun apabila Bapak/Ibu/Saudara/i berkenan memberikan tanda kasih, dapat disalurkan melalui transfer rekening atau scan barcode QRIS berikut.
+              {t.gift.subtitle}
             </p>
           </div>
 
           <div
             className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#F2F1EE] w-full sm:w-auto"
             role="tablist"
-            aria-label="Metode pemberian hadiah"
+            aria-label={t.gift.methodAria}
           >
             <button
               type="button"
@@ -72,7 +74,7 @@ export function WeddingGiftSection() {
               }`}
             >
               <CreditCard className="w-3.5 h-3.5 shrink-0" />
-              <span>Nomor Rekening</span>
+              <span>{t.gift.tabTransfer}</span>
             </button>
             <button
               type="button"
@@ -86,7 +88,7 @@ export function WeddingGiftSection() {
               }`}
             >
               <QrCode className="w-3.5 h-3.5 shrink-0" />
-              <span>Barcode / QRIS</span>
+              <span>{t.gift.tabBarcode}</span>
             </button>
           </div>
         </div>
@@ -114,7 +116,8 @@ export function WeddingGiftSection() {
                       {account.accountNumber}
                     </div>
                     <p className="mt-2 text-sm text-[#575652]">
-                      a.n. <span className="font-medium text-[#141413]">{account.accountHolder}</span>
+                      {t.gift.accountHolderPrefix}{' '}
+                      <span className="font-medium text-[#141413]">{account.accountHolder}</span>
                     </p>
                   </div>
 
@@ -127,12 +130,12 @@ export function WeddingGiftSection() {
                       {isCopied ? (
                         <>
                           <Check className="w-3.5 h-3.5 shrink-0" />
-                          <span>Nomor Tersalin</span>
+                          <span>{t.gift.copiedBtn}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5 shrink-0" />
-                          <span>Salin No. Rekening</span>
+                          <span>{t.gift.copyBtn}</span>
                         </>
                       )}
                     </button>
@@ -142,7 +145,7 @@ export function WeddingGiftSection() {
                       onClick={() => setActiveTab('barcode')}
                       className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#2D4739] hover:underline whitespace-nowrap cursor-pointer"
                     >
-                      Lihat Barcode →
+                      {t.gift.viewBarcode}
                     </button>
                   </div>
                 </div>
@@ -157,7 +160,7 @@ export function WeddingGiftSection() {
                 className="bg-[#FAF9F7] border border-[#E4E2DD] p-5 sm:p-8 flex flex-col items-center text-center min-w-0"
               >
                 <p className="text-xs tracking-[0.14em] text-[#2D4739] font-medium">
-                  QRIS TRANSFER · {account.bankShort}
+                  {t.gift.qrisPrefix} · {account.bankShort}
                 </p>
                 <h3 className="mt-1 font-editorial text-2xl text-[#141413]">
                   {account.accountHolder}
@@ -183,7 +186,7 @@ export function WeddingGiftSection() {
                 </div>
 
                 <p className="mt-4 text-xs text-[#6B6A66] max-w-xs leading-relaxed">
-                  Scan langsung dari aplikasi Mobile Banking atau E-Wallet (BCA Mobile, Livin&apos;, GoPay, OVO, Dana, ShopeePay).
+                  {t.gift.qrisHint}
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full">
@@ -195,7 +198,7 @@ export function WeddingGiftSection() {
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 shrink-0" />
-                    <span>Unduh Barcode (PNG)</span>
+                    <span>{t.gift.downloadBtn}</span>
                   </button>
 
                   <button
@@ -206,12 +209,12 @@ export function WeddingGiftSection() {
                     {copiedId === `${account.id}-qr` ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
-                        <span>Tersalin</span>
+                        <span>{t.gift.copiedShortBtn}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 shrink-0" />
-                        <span>Salin Rekening</span>
+                        <span>{t.gift.copyShortBtn}</span>
                       </>
                     )}
                   </button>

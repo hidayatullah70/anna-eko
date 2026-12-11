@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Link2, MessageCircle, X } from 'lucide-react';
-import { buildWhatsAppInvitationMessage } from '../lib/weddingData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { SUPPORTED_LANGUAGES, type Language } from '../i18n/types';
+import {
+  buildLocalizedInviteUrl,
+  buildLocalizedWhatsAppInvitationMessage,
+} from '../lib/weddingDataTranslations';
 
 interface ShareWhatsAppModalProps {
   open: boolean;
@@ -25,11 +30,17 @@ function getDefaultShareBaseUrl(): string {
 }
 
 export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
+  const { lang, t } = useLanguage();
   const [baseUrl, setBaseUrl] = useState<string>(() => getDefaultShareBaseUrl());
   const [recipientName, setRecipientName] = useState('');
+  const [guestLang, setGuestLang] = useState<Language>(lang);
   const [customMessage, setCustomMessage] = useState('');
   const [isEdited, setIsEdited] = useState(false);
   const [copiedTarget, setCopiedTarget] = useState<'link' | 'message' | null>(null);
+
+  useEffect(() => {
+    setGuestLang(lang);
+  }, [lang]);
 
   useEffect(() => {
     if (!open) return;
@@ -61,18 +72,15 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
       '://ais-pre-',
     );
     const cleanBase = (baseUrl.trim() || fallback).replace(/\/+$/, '');
-    const trimmed = recipientName.trim();
-    if (!trimmed) return cleanBase;
-    const sep = cleanBase.includes('?') ? '&' : '?';
-    return `${cleanBase}${sep}to=${encodeURIComponent(trimmed)}`;
-  }, [baseUrl, recipientName]);
+    return buildLocalizedInviteUrl(cleanBase, recipientName, guestLang);
+  }, [baseUrl, recipientName, guestLang]);
 
   const isPreviewDomain =
     personalizedUrl.includes('ais-dev-') || personalizedUrl.includes('ais-pre-');
 
   const generatedMessage = useMemo(
-    () => buildWhatsAppInvitationMessage(recipientName, personalizedUrl),
-    [recipientName, personalizedUrl],
+    () => buildLocalizedWhatsAppInvitationMessage(recipientName, personalizedUrl, guestLang),
+    [recipientName, personalizedUrl, guestLang],
   );
 
   const finalMessage = isEdited ? customMessage : generatedMessage;
@@ -110,16 +118,16 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E4E2DD]">
           <div>
             <p className="text-xs tracking-[0.14em] text-[#2D4739] font-medium">
-              Generator Undangan WhatsApp
+              {t.shareModal.eyebrow}
             </p>
             <h3 id="share-wa-title" className="font-editorial text-3xl text-[#141413] mt-1">
-              Bagikan Link Undangan
+              {t.shareModal.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup jendela bagikan"
+            aria-label={t.shareModal.closeAria}
             className="p-2 text-[#6B6A66] hover:text-[#141413] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -130,19 +138,17 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
           {isPreviewDomain && (
             <div className="p-4 bg-[#F2F1EE] border border-[#E4E2DD] text-xs text-[#32312E] leading-relaxed">
               <p className="font-semibold text-[#141413]">
-                Agar tamu bisa membuka link tanpa error 403:
+                {t.shareModal.previewWarnTitle}
               </p>
               <p className="mt-1">
-                Link preview development bersifat privat. Klik tombol <strong>Share</strong>{' '}
-                (ubah akses menjadi publik) atau <strong>Deploy</strong> di kanan atas halaman,
-                lalu tempel URL publik hasilnya pada kolom URL di bawah ini.
+                {t.shareModal.previewWarnDesc}
               </p>
             </div>
           )}
 
           <div>
             <label htmlFor="wa-base-url" className="block text-xs font-medium text-[#141413] mb-1.5">
-              URL Publik Undangan (Hasil Share / Deploy)
+              {t.shareModal.baseUrlLabel}
             </label>
             <input
               id="wa-base-url"
@@ -156,7 +162,7 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
 
           <div>
             <label htmlFor="wa-recipient" className="block text-xs font-medium text-[#141413] mb-1.5">
-              Nama Tamu Tujuan (Opsional — untuk personalisasi cover)
+              {t.shareModal.recipientLabel}
             </label>
             <input
               id="wa-recipient"
@@ -166,14 +172,39 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
                 setRecipientName(e.target.value);
                 setIsEdited(false);
               }}
-              placeholder="Contoh: Bapak Hendra & Keluarga"
+              placeholder={t.shareModal.recipientPlaceholder}
               className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739]"
             />
           </div>
 
           <div>
             <span className="block text-xs font-medium text-[#141413] mb-1.5">
-              Tautan Undangan Personal
+              {t.shareModal.languageLabel}
+            </span>
+            <div className="grid grid-cols-3 gap-2">
+              {SUPPORTED_LANGUAGES.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => {
+                    setGuestLang(item.code);
+                    setIsEdited(false);
+                  }}
+                  className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                    guestLang === item.code
+                      ? 'bg-[#2D4739] text-white border-[#2D4739]'
+                      : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <span className="block text-xs font-medium text-[#141413] mb-1.5">
+              {t.shareModal.personalLinkLabel}
             </span>
             <div className="flex items-stretch gap-2">
               <div className="flex-1 min-w-0 px-3.5 py-2.5 bg-[#F2F1EE] border border-[#E4E2DD] font-mono text-xs text-[#32312E] truncate flex items-center gap-2">
@@ -188,12 +219,12 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
                 {copiedTarget === 'link' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-[#2D4739]" />
-                    <span>Tersalin</span>
+                    <span>{t.shareModal.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Salin Link</span>
+                    <span>{t.shareModal.copyLink}</span>
                   </>
                 )}
               </button>
@@ -203,7 +234,7 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label htmlFor="wa-message" className="text-xs font-medium text-[#141413]">
-                Pratinjau Pesan WhatsApp
+                {t.shareModal.previewLabel}
               </label>
               {isEdited && (
                 <button
@@ -211,7 +242,7 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
                   onClick={() => setIsEdited(false)}
                   className="text-xs text-[#2D4739] hover:underline cursor-pointer"
                 >
-                  Reset Template
+                  {t.shareModal.resetTemplate}
                 </button>
               )}
             </div>
@@ -235,7 +266,7 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#2D4739] text-white text-sm font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Kirim via WhatsApp</span>
+              <span>{t.shareModal.sendWa}</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-75" />
             </a>
             <button
@@ -246,12 +277,12 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
               {copiedTarget === 'message' ? (
                 <>
                   <Check className="w-4 h-4 text-[#2D4739]" />
-                  <span>Pesan Tersalin</span>
+                  <span>{t.shareModal.copiedMessage}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span>Salin Teks Pesan</span>
+                  <span>{t.shareModal.copyMessage}</span>
                 </>
               )}
             </button>

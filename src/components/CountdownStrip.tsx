@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { COUPLE_DATA } from '../lib/weddingData';
 
 interface TimeLeft {
@@ -24,6 +25,7 @@ function calculateTimeLeft(targetIso: string): TimeLeft {
 }
 
 export function CountdownStrip() {
+  const { t } = useLanguage();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
     calculateTimeLeft(COUPLE_DATA.targetDateIso),
   );
@@ -36,24 +38,24 @@ export function CountdownStrip() {
   }, []);
 
   const blocks = [
-    { label: 'Hari', value: String(timeLeft.days).padStart(2, '0') },
-    { label: 'Jam', value: String(timeLeft.hours).padStart(2, '0') },
-    { label: 'Menit', value: String(timeLeft.minutes).padStart(2, '0') },
-    { label: 'Detik', value: String(timeLeft.seconds).padStart(2, '0') },
+    { label: t.countdown.days, value: String(timeLeft.days).padStart(2, '0') },
+    { label: t.countdown.hours, value: String(timeLeft.hours).padStart(2, '0') },
+    { label: t.countdown.minutes, value: String(timeLeft.minutes).padStart(2, '0') },
+    { label: t.countdown.seconds, value: String(timeLeft.seconds).padStart(2, '0') },
   ];
 
   return (
     <section
-      aria-label="Hitung mundur hari pernikahan"
+      aria-label={t.countdown.ariaLabel}
       className="border-y border-[#E4E2DD] bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-10 py-7 lg:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
         <div>
           <p className="text-[11px] sm:text-xs tracking-[0.16em] text-[#2D4739] font-medium">
-            Menuju Hari Bahagia
+            {t.countdown.eyebrow}
           </p>
           <p className="mt-1 font-editorial text-[clamp(1.4rem,6.5vw,1.875rem)] text-[#141413] leading-snug">
-            {timeLeft.passed ? 'Hari Bahagia Telah Tiba' : 'Kamis, 31 Desember 2026'}
+            {timeLeft.passed ? t.countdown.passedTitle : t.countdown.targetDateTitle}
           </p>
         </div>
 

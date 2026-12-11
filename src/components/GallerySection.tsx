@@ -1,22 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import {
-  GALLERY_PHOTOS,
-  type GalleryCategory,
-  type GalleryPhoto,
-  type GallerySilhouette,
-} from '../lib/weddingData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { type GalleryCategory, type GalleryPhoto, type GallerySilhouette } from '../lib/weddingData';
+import { getLocalizedGalleryPhotos } from '../lib/weddingDataTranslations';
 import { ResilientImage } from './ResilientImage';
 
 type FilterTab = 'semua' | GalleryCategory;
-
-const FILTER_TABS: { id: FilterTab; label: string }[] = [
-  { id: 'semua', label: 'Semua Momen' },
-  { id: 'mempelai', label: 'Potret Mempelai' },
-  { id: 'cerita', label: 'Cerita Kami' },
-  { id: 'lokasi', label: 'Lokasi Acara' },
-];
 
 function getSilhouetteClasses(silhouette: GallerySilhouette): {
   outer: string;
@@ -83,13 +73,26 @@ function getGridSpanClass(index: number, total: number, aspect: GalleryPhoto['as
 }
 
 export function GallerySection() {
+  const { lang, t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterTab>('semua');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
+  const filterTabs: { id: FilterTab; label: string }[] = useMemo(
+    () => [
+      { id: 'semua', label: t.gallery.tabAll },
+      { id: 'mempelai', label: t.gallery.tabMempelai },
+      { id: 'cerita', label: t.gallery.tabCerita },
+      { id: 'lokasi', label: t.gallery.tabLokasi },
+    ],
+    [t],
+  );
+
+  const photos = useMemo(() => getLocalizedGalleryPhotos(lang), [lang]);
+
   const visiblePhotos = useMemo(() => {
-    if (activeFilter === 'semua') return GALLERY_PHOTOS;
-    return GALLERY_PHOTOS.filter((photo) => photo.category === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === 'semua') return photos;
+    return photos.filter((photo) => photo.category === activeFilter);
+  }, [activeFilter, photos]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -132,23 +135,22 @@ export function GallerySection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#E4E2DD]">
           <div className="max-w-xl">
             <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
-              Lookbook Editorial
+              {t.gallery.eyebrow}
             </p>
             <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
-              Momen &amp; Potret Pernikahan
+              {t.gallery.title}
             </h2>
             <p className="mt-3 text-sm text-[#575652] leading-relaxed">
-              Kurasi potret perjalanan kami dalam bingkai arsitektural dan organik. Ketuk foto
-              untuk melihat resolusi penuh.
+              {t.gallery.subtitle}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter kategori galeri"
+            aria-label={t.gallery.filterAria}
             className="flex items-center gap-1.5 p-1.5 bg-[#F2F1EE] rounded-full overflow-x-auto max-w-full"
           >
-            {FILTER_TABS.map((tab) => {
+            {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
                 <button
@@ -269,7 +271,7 @@ export function GallerySection() {
               <button
                 type="button"
                 onClick={() => setSelectedIndex(null)}
-                aria-label="Tutup galeri"
+                aria-label={t.gallery.closeAria}
                 className="w-11 h-11 rounded-full flex items-center justify-center text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -288,7 +290,7 @@ export function GallerySection() {
                     (selectedIndex - 1 + visiblePhotos.length) % visiblePhotos.length,
                   )
                 }
-                aria-label="Foto sebelumnya"
+                aria-label={t.gallery.prevAria}
                 className="hidden sm:flex w-12 h-12 rounded-full items-center justify-center bg-white/10 hover:bg-white/20 text-white transition-colors absolute left-0 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -313,7 +315,7 @@ export function GallerySection() {
                 onClick={() =>
                   setSelectedIndex((selectedIndex + 1) % visiblePhotos.length)
                 }
-                aria-label="Foto berikutnya"
+                aria-label={t.gallery.nextAria}
                 className="hidden sm:flex w-12 h-12 rounded-full items-center justify-center bg-white/10 hover:bg-white/20 text-white transition-colors absolute right-0 cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -343,7 +345,7 @@ export function GallerySection() {
                     }
                     className="min-h-[40px] px-4 py-2 rounded-full bg-white/10 text-xs text-white cursor-pointer"
                   >
-                    Sebelumnya
+                    {t.gallery.prevBtn}
                   </button>
                   <button
                     type="button"
@@ -352,7 +354,7 @@ export function GallerySection() {
                     }
                     className="min-h-[40px] px-4 py-2 rounded-full bg-white/10 text-xs text-white cursor-pointer"
                   >
-                    Berikutnya
+                    {t.gallery.nextBtn}
                   </button>
                 </div>
               </div>
@@ -366,7 +368,7 @@ export function GallerySection() {
                       key={thumb.id}
                       type="button"
                       onClick={() => setSelectedIndex(idx)}
-                      aria-label={`Lihat ${thumb.caption}`}
+                      aria-label={`${t.gallery.viewPhotoPrefix} ${thumb.caption}`}
                       className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 transition-all cursor-pointer ${
                         isCurrent
                           ? 'ring-2 ring-white opacity-100 scale-100'

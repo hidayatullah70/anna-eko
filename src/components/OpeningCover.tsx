@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Music2 } from 'lucide-react';
-import { COUPLE_DATA } from '../lib/weddingData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedCoupleData } from '../lib/weddingDataTranslations';
 import { ResilientImage } from './ResilientImage';
 
 interface OpeningCoverProps {
@@ -9,6 +10,9 @@ interface OpeningCoverProps {
 }
 
 export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
+  const { lang, t } = useLanguage();
+  const coupleData = getLocalizedCoupleData(lang);
+
   return (
     <motion.div
       initial={{ opacity: 1 }}
@@ -20,13 +24,13 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
         {/* Editorial Typography Column */}
         <div className="relative z-10 lg:col-span-6 flex flex-col justify-between px-5 py-7 sm:px-12 lg:px-16 lg:py-14 order-2 lg:order-1 bg-[#FAF9F7] min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#6B6A66]">
-            <span>Undangan Pernikahan</span>
-            <span>Jakarta · 2026 / 2027</span>
+            <span>{t.cover.badge}</span>
+            <span>{t.cover.locationYear}</span>
           </div>
 
           <div className="my-7 sm:my-10 lg:my-0 max-w-xl">
             <p className="text-xs tracking-[0.18em] text-[#2D4739] font-medium mb-3 sm:mb-4">
-              The Wedding of
+              {t.cover.eyebrow}
             </p>
             <h1 className="font-editorial text-[clamp(2.35rem,10.5vw,5.25rem)] leading-[0.98] tracking-tight text-[#141413] text-balance">
               Anna Susanna
@@ -37,18 +41,18 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
             </h1>
 
             <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#E4E2DD] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#575652]">
-              <span>Akad 31 Desember 2026</span>
+              <span>{t.cover.akadLine}</span>
               <span aria-hidden="true">·</span>
-              <span>Resepsi 1 Januari 2027</span>
+              <span>{t.cover.resepsiLine}</span>
             </div>
 
             <div className="mt-6 sm:mt-8 p-5 sm:p-6 bg-[#F2F1EE] border border-[#E4E2DD] rounded-2xl">
-              <p className="text-xs text-[#6B6A66] mb-1.5">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+              <p className="text-xs text-[#6B6A66] mb-1.5">{t.cover.toLabel}</p>
               <p className="font-editorial text-[clamp(1.35rem,6vw,1.875rem)] text-[#141413] leading-snug break-words">
-                {guestName || 'Tamu Undangan Terhormat'}
+                {guestName || t.cover.defaultGuest}
               </p>
               <p className="mt-2 text-xs text-[#6B6A66] leading-relaxed">
-                Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri hari bahagia kami.
+                {t.cover.inviteNote}
               </p>
             </div>
 
@@ -58,17 +62,17 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
                 onClick={onOpen}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3.5 bg-[#2D4739] text-white text-sm font-medium rounded-full hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Buka Undangan</span>
+                <span>{t.cover.openBtn}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <span className="inline-flex items-center gap-2 text-xs text-[#6B6A66]">
                 <Music2 className="w-3.5 h-3.5 text-[#2D4739] shrink-0" aria-hidden="true" />
-                <span className="leading-snug">Memutar latar musik Westlife — Beautiful In White</span>
+                <span className="leading-snug">{t.cover.musicHint}</span>
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs text-[#6B6A66]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-12 sm:pb-8 text-[11px] sm:text-xs text-[#6B6A66]">
             <span>Masjid At-Tien TMII</span>
             <span aria-hidden="true">·</span>
             <span>Balai Sarbini Jakarta</span>
@@ -86,10 +90,10 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
             <div className="relative p-2 sm:p-2.5 bg-white rounded-t-[999px] rounded-b-[2rem] shadow-sm border border-[#E4E2DD]">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-[#E9E6DF]">
                 <ResilientImage
-                  src={COUPLE_DATA.heroImage}
-                  alt={COUPLE_DATA.heroImageAlt}
+                  src={coupleData.heroImage}
+                  alt={coupleData.heroImageAlt}
                   fallbackTitle="Anna & Eko"
-                  fallbackSubtitle="31 Desember 2026 · 1 Januari 2027"
+                  fallbackSubtitle={t.cover.fallbackSubtitle}
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:hidden" />

@@ -14,6 +14,8 @@ import {
   where,
 } from 'firebase/firestore';
 import { Check, Edit3, LogOut, Send, Trash2 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { Language, RelationKey } from '../i18n/types';
 import {
   auth,
   db,
@@ -44,33 +46,31 @@ interface RsvpWishesSectionProps {
   initialGuestName: string;
 }
 
-const ATTENDANCE_LABELS: Record<AttendanceStatus, string> = {
-  hadir: 'Akan Hadir',
-  ragu: 'Masih Ragu',
-  tidak_hadir: 'Berhalangan Hadir',
-};
-
-const SESSION_LABELS: Record<SessionChoice, string> = {
-  akad: 'Akad Nikah (31 Des)',
-  resepsi: 'Resepsi (1 Jan)',
-  keduanya: 'Akad & Resepsi',
-  tidak_hadir: 'Titip Doa',
-};
-
-function formatRelativeDate(ts: Timestamp | null): string {
-  if (!ts) return 'Baru saja';
+function formatRelativeDate(ts: Timestamp | null, lang: Language, justNowLabel: string): string {
+  if (!ts) return justNowLabel;
+  const locale = lang === 'en' ? 'en-US' : lang === 'zh' ? 'zh-TW' : 'id-ID';
   try {
-    return ts.toDate().toLocaleDateString('id-ID', {
+    return ts.toDate().toLocaleDateString(locale, {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
     });
   } catch {
-    return 'Baru saja';
+    return justNowLabel;
   }
 }
 
+const RELATION_KEYS: RelationKey[] = [
+  'Sahabat & Kerabat',
+  'Keluarga Mempelai Wanita',
+  'Keluarga Mempelai Pria',
+  'Teman Kuliah',
+  'Rekan Kerja',
+  'Tamu Kehormatan',
+];
+
 export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) {
+  const { lang, t } = useLanguage();
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
@@ -144,7 +144,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
       },
       (error) => {
         setLoadingWishes(false);
-        setLoadError('Tidak dapat memuat buku tamu saat ini.');
+        setLoadError('load_failed');
         try {
           handleFirestoreError(error, OperationType.LIST, path);
         } catch {
@@ -218,15 +218,15 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
 
     // Defensive payload validation synchronized verbatim with firebase-blueprint.json
     if (cleanName.length < 2 || cleanName.length > 80) {
-      setFormError('Nama tamu wajib diisi antara 2 hingga 80 karakter.');
+      setFormError(t.rsvp.errorName);
       return;
     }
     if (cleanRelation.length < 2 || cleanRelation.length > 50) {
-      setFormError('Hubungan dengan mempelai wajib diisi antara 2 hingga 50 karakter.');
+      setFormError(t.rsvp.errorRelation);
       return;
     }
     if (cleanMessage.length < 3 || cleanMessage.length > 500) {
-      setFormError('Ucapan & doa wajib diisi antara 3 hingga 500 karakter.');
+      setFormError(t.rsvp.errorMessage);
       return;
     }
 
@@ -252,7 +252,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             message: cleanMessage,
             updatedAt: serverTimestamp(),
           });
-          setFormSuccess('Konfirmasi RSVP dan ucapan Anda berhasil diperbarui.');
+          setFormSuccess(t.rsvp.successUpdate);
           resetForm();
         } catch (err) {
           handleFirestoreError(err, OperationType.UPDATE, targetPath);
@@ -272,14 +272,14 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             authorId: verifiedUid ?? 'guest',
             createdAt: serverTimestamp(),
           });
-          setFormSuccess('Terima kasih atas doa restu dan konfirmasi kehadiran Anda.');
+          setFormSuccess(t.rsvp.successCreate);
           resetForm();
         } catch (err) {
           handleFirestoreError(err, OperationType.CREATE, targetPath);
         }
       }
     } catch {
-      setFormError('Gagal menyimpan RSVP & ucapan. Silakan coba beberapa saat lagi.');
+      setFormError(t.rsvp.errorSave);
     } finally {
       setSubmitting(false);
     }
@@ -294,7 +294,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
       try {
         handleFirestoreError(err, OperationType.DELETE, targetPath);
       } catch {
-        setFormError('Tidak memiliki izin untuk menghapus ucapan ini.');
+        setFormError(t.rsvp.errorDelete);
       }
     }
   };
@@ -306,13 +306,13 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#E4E2DD]">
           <div className="max-w-xl">
             <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
-              RSVP &amp; Buku Tamu
+              {t.rsvp.eyebrow}
             </p>
             <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
-              Konfirmasi Kehadiran &amp; Doa Restu
+              {t.rsvp.title}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#575652] leading-relaxed">
-              Doa restu serta kehadiran Bapak/Ibu/Saudara/i merupakan kebahagiaan terbesar bagi kami berdua.
+              {t.rsvp.subtitle}
             </p>
           </div>
 
@@ -321,21 +321,21 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
               <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#141413] leading-none">
                 {stats.totalEntries}
               </div>
-              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Ucapan Masuk</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">{t.rsvp.statWishes}</div>
             </div>
             <div className="hidden sm:block h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
             <div>
               <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#2D4739] leading-none">
                 {stats.attendingEntries}
               </div>
-              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Konfirmasi Hadir</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">{t.rsvp.statAttending}</div>
             </div>
             <div className="hidden sm:block h-8 w-px bg-[#E4E2DD]" aria-hidden="true" />
             <div>
               <div className="font-mono tabular-nums text-[clamp(1.35rem,6vw,1.875rem)] font-medium text-[#141413] leading-none">
                 {stats.totalGuests}
               </div>
-              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">Perkiraan Tamu</div>
+              <div className="text-[11px] sm:text-xs text-[#6B6A66] mt-1 leading-tight">{t.rsvp.statGuests}</div>
             </div>
           </div>
         </div>
@@ -350,12 +350,12 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#E4E2DD]">
               <div>
                 <h3 className="font-editorial text-2xl text-[#141413]">
-                  {editingId ? 'Ubah Konfirmasi & Ucapan' : 'Tulis Ucapan & RSVP'}
+                  {editingId ? t.rsvp.formTitleEdit : t.rsvp.formTitleNew}
                 </h3>
                 <p className="text-xs text-[#6B6A66] mt-1">
                   {authReady && user
-                    ? `Masuk sebagai ${user.displayName || user.email}`
-                    : 'Kirim langsung tanpa perlu masuk akun Google'}
+                    ? `${t.rsvp.signedInAs} ${user.displayName || user.email}`
+                    : t.rsvp.noLoginNote}
                 </p>
               </div>
               {authReady && user && (
@@ -365,7 +365,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   className="inline-flex items-center gap-1.5 text-xs text-[#6B6A66] hover:text-[#141413] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Keluar</span>
+                  <span>{t.rsvp.signOut}</span>
                 </button>
               )}
             </div>
@@ -373,7 +373,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-5">
               <div>
                 <label htmlFor="guest-name" className="block text-xs font-medium text-[#141413] mb-1.5">
-                  Nama Lengkap / Keluarga
+                  {t.rsvp.nameLabel}
                 </label>
                 <input
                   id="guest-name"
@@ -383,14 +383,14 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   maxLength={80}
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Contoh: Nadia Putri & Partner"
+                  placeholder={t.rsvp.namePlaceholder}
                   className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739]"
                 />
               </div>
 
               <div>
                 <label htmlFor="guest-relation" className="block text-xs font-medium text-[#141413] mb-1.5">
-                  Hubungan dengan Mempelai
+                  {t.rsvp.relationLabel}
                 </label>
                 <select
                   id="guest-relation"
@@ -398,18 +398,17 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   onChange={(e) => setRelationship(e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] focus:outline-none focus:border-[#2D4739]"
                 >
-                  <option value="Sahabat & Kerabat">Sahabat &amp; Kerabat</option>
-                  <option value="Keluarga Mempelai Wanita">Keluarga Mempelai Wanita (Anna)</option>
-                  <option value="Keluarga Mempelai Pria">Keluarga Mempelai Pria (Eko)</option>
-                  <option value="Teman Kuliah">Teman Kuliah</option>
-                  <option value="Rekan Kerja">Rekan Kerja</option>
-                  <option value="Tamu Kehormatan">Tamu Kehormatan</option>
+                  {RELATION_KEYS.map((key) => (
+                    <option key={key} value={key}>
+                      {t.rsvp.relations[key]}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
                 <span className="block text-xs font-medium text-[#141413] mb-2">
-                  Konfirmasi Kehadiran
+                  {t.rsvp.attendanceLabel}
                 </span>
                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   {(['hadir', 'ragu', 'tidak_hadir'] as AttendanceStatus[]).map((status) => (
@@ -423,7 +422,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                           : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
                       }`}
                     >
-                      {status === 'hadir' ? 'Hadir' : status === 'ragu' ? 'Masih Ragu' : 'Berhalangan'}
+                      {t.rsvp.attendanceShort[status]}
                     </button>
                   ))}
                 </div>
@@ -433,7 +432,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="guest-session" className="block text-xs font-medium text-[#141413] mb-1.5">
-                      Sesi Acara
+                      {t.rsvp.sessionLabel}
                     </label>
                     <select
                       id="guest-session"
@@ -441,15 +440,15 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                       onChange={(e) => setSession(e.target.value as SessionChoice)}
                       className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] focus:outline-none focus:border-[#2D4739]"
                     >
-                      <option value="keduanya">Akad &amp; Resepsi</option>
-                      <option value="akad">Akad Nikah (31 Des)</option>
-                      <option value="resepsi">Resepsi (1 Jan)</option>
+                      <option value="keduanya">{t.rsvp.sessionOptions.keduanya}</option>
+                      <option value="akad">{t.rsvp.sessionOptions.akad}</option>
+                      <option value="resepsi">{t.rsvp.sessionOptions.resepsi}</option>
                     </select>
                   </div>
 
                   <div>
                     <label htmlFor="guest-count" className="block text-xs font-medium text-[#141413] mb-1.5">
-                      Jumlah Tamu
+                      {t.rsvp.guestCountLabel}
                     </label>
                     <select
                       id="guest-count"
@@ -459,7 +458,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                     >
                       {[1, 2, 3, 4, 5].map((num) => (
                         <option key={num} value={num}>
-                          {num} Orang
+                          {num} {t.rsvp.guestUnit}
                         </option>
                       ))}
                     </select>
@@ -470,7 +469,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label htmlFor="guest-message" className="text-xs font-medium text-[#141413]">
-                    Ucapan &amp; Doa untuk Anna &amp; Eko
+                    {t.rsvp.messageLabel}
                   </label>
                   <span className="text-[11px] font-mono tabular-nums text-[#6B6A66]">
                     {message.length}/500
@@ -484,7 +483,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tuliskan doa terbaik untuk perjalanan baru Anna & Eko..."
+                  placeholder={t.rsvp.messagePlaceholder}
                   className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739] resize-y"
                 />
               </div>
@@ -511,10 +510,10 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   <Send className="w-4 h-4" />
                   <span>
                     {submitting
-                      ? 'Mengirim...'
+                      ? t.rsvp.submitLoading
                       : editingId
-                        ? 'Simpan Perubahan'
-                        : 'Kirim Ucapan & RSVP'}
+                        ? t.rsvp.submitEdit
+                        : t.rsvp.submitIdle}
                   </span>
                 </button>
                 {editingId && (
@@ -523,7 +522,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                     onClick={resetForm}
                     className="px-4 py-3 border border-[#E4E2DD] text-sm text-[#575652] hover:text-[#141413] whitespace-nowrap cursor-pointer"
                   >
-                    Batal
+                    {t.rsvp.cancelEdit}
                   </button>
                 )}
               </div>
@@ -534,16 +533,16 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
           <div className="lg:col-span-7 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 border-b border-[#E4E2DD]">
               <h3 className="font-editorial text-2xl text-[#141413]">
-                Untaian Doa Tamu
+                {t.rsvp.wishesTitle}
               </h3>
 
-              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6] max-w-full overflow-x-auto self-start sm:self-auto" role="tablist" aria-label="Filter ucapan">
+              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6] max-w-full overflow-x-auto self-start sm:self-auto" role="tablist" aria-label={t.rsvp.filterAria}>
                 {(
                   [
-                    { key: 'all', label: 'Semua' },
-                    { key: 'hadir', label: 'Hadir' },
-                    { key: 'ragu', label: 'Ragu' },
-                    { key: 'tidak_hadir', label: 'Titip Doa' },
+                    { key: 'all', label: t.rsvp.filterAll },
+                    { key: 'hadir', label: t.rsvp.filterHadir },
+                    { key: 'ragu', label: t.rsvp.filterRagu },
+                    { key: 'tidak_hadir', label: t.rsvp.filterTitip },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -567,17 +566,17 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
             <div className="mt-6 space-y-0 divide-y divide-[#E4E2DD]">
               {loadingWishes ? (
                 <div className="py-12 text-center text-sm text-[#6B6A66]">
-                  Memuat doa &amp; ucapan tamu...
+                  {t.rsvp.loadingWishes}
                 </div>
               ) : loadError ? (
-                <div className="py-12 text-center text-sm text-[#991B1B]">{loadError}</div>
+                <div className="py-12 text-center text-sm text-[#991B1B]">{t.rsvp.loadError}</div>
               ) : filteredWishes.length === 0 ? (
                 <div className="py-14 text-center border border-dashed border-[#D6D3CB] bg-white px-6">
                   <p className="font-editorial text-2xl text-[#141413]">
-                    Belum ada ucapan pada kategori ini
+                    {t.rsvp.emptyTitle}
                   </p>
                   <p className="mt-2 text-sm text-[#6B6A66]">
-                    Jadilah yang pertama menuliskan doa restu dan konfirmasi kehadiran untuk Anna &amp; Eko.
+                    {t.rsvp.emptySubtitle}
                   </p>
                 </div>
               ) : (
@@ -586,6 +585,8 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                     user && wish.authorId !== 'guest' && wish.authorId === user.uid,
                   );
                   const canDelete = isOwner || isHostAdmin;
+                  const displayRelation =
+                    t.rsvp.relations[wish.relationship as RelationKey] ?? wish.relationship;
 
                   return (
                     <article key={wish.id} className="py-6 first:pt-2">
@@ -595,7 +596,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                             {wish.guestName}
                           </h4>
                           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B6A66]">
-                            <span>{wish.relationship}</span>
+                            <span>{displayRelation}</span>
                             <span aria-hidden="true">·</span>
                             <span
                               className={
@@ -604,18 +605,20 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                                   : 'text-[#575652]'
                               }
                             >
-                              {ATTENDANCE_LABELS[wish.attendance]}
+                              {t.rsvp.attendanceFull[wish.attendance]}
                             </span>
                             {wish.attendance !== 'tidak_hadir' && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className="font-mono tabular-nums">{wish.guestCount} tamu</span>
+                                <span className="font-mono tabular-nums">
+                                  {wish.guestCount} {t.rsvp.guestCountBadge}
+                                </span>
                                 <span aria-hidden="true">·</span>
-                                <span>{SESSION_LABELS[wish.session]}</span>
+                                <span>{t.rsvp.sessionOptions[wish.session]}</span>
                               </>
                             )}
                             <span aria-hidden="true">·</span>
-                            <span>{formatRelativeDate(wish.createdAt)}</span>
+                            <span>{formatRelativeDate(wish.createdAt, lang, t.rsvp.justNow)}</span>
                           </div>
                         </div>
 
@@ -625,7 +628,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                               <button
                                 type="button"
                                 onClick={() => startEditing(wish)}
-                                aria-label="Edit ucapan Anda"
+                                aria-label={t.rsvp.editAria}
                                 className="p-2 text-[#6B6A66] hover:text-[#141413] transition-colors cursor-pointer"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
@@ -635,7 +638,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                               <button
                                 type="button"
                                 onClick={() => void handleDelete(wish.id)}
-                                aria-label="Hapus ucapan"
+                                aria-label={t.rsvp.deleteAria}
                                 className="p-2 text-[#6B6A66] hover:text-[#991B1B] transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />

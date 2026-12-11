@@ -15,16 +15,18 @@ import { RsvpWishesSection } from './components/RsvpWishesSection';
 import { WeddingGiftSection } from './components/WeddingGiftSection';
 import { HostLinkGenerator } from './components/HostLinkGenerator';
 import { HostAccessModal } from './components/HostAccessModal';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { ResilientImage } from './components/ResilientImage';
+import { useLanguage } from './i18n/LanguageContext';
 import { weddingAudio } from './lib/audioEngine';
 import { auth, HOST_ADMIN_EMAIL } from './lib/firebase';
+import { type StoryChapter } from './lib/weddingData';
 import {
-  buildGoogleCalendarUrl,
-  COUPLE_DATA,
-  STORY_CHAPTERS,
-  type StoryChapter,
-  WEDDING_EVENTS,
-} from './lib/weddingData';
+  buildLocalizedGoogleCalendarUrl,
+  getLocalizedCoupleData,
+  getLocalizedStoryChapters,
+  getLocalizedWeddingEvents,
+} from './lib/weddingDataTranslations';
 
 function getGuestNameFromUrl(): string {
   try {
@@ -79,10 +81,15 @@ function getStoryFrameClasses(shape: StoryChapter['frameShape']): {
 }
 
 export default function App() {
+  const { lang, t } = useLanguage();
   const [invitedGuestName, setInvitedGuestName] = useState<string>(() => getGuestNameFromUrl());
   const [isAdminMode, setIsAdminMode] = useState<boolean>(() => getIsAdminModeFromUrl());
   const [hostGateOpen, setHostGateOpen] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
+
+  const coupleData = getLocalizedCoupleData(lang);
+  const weddingEvents = getLocalizedWeddingEvents(lang);
+  const storyChapters = getLocalizedStoryChapters(lang);
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
@@ -142,38 +149,38 @@ export default function App() {
             </a>
 
             <nav
-              aria-label="Navigasi utama"
+              aria-label={t.nav.ariaMainNav}
               className="hidden md:flex items-center gap-7 text-sm font-medium text-[#575652]"
             >
               <a
                 href="#mempelai"
                 className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Mempelai
+                {t.nav.couples}
               </a>
               <a
                 href="#cerita"
                 className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Cerita
+                {t.nav.story}
               </a>
               <a
                 href="#acara"
                 className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Acara
+                {t.nav.events}
               </a>
               <a
                 href="#galeri"
                 className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Galeri
+                {t.nav.gallery}
               </a>
               <a
                 href="#rsvp"
                 className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                RSVP
+                {t.nav.rsvp}
               </a>
             </nav>
 
@@ -182,7 +189,7 @@ export default function App() {
                 href="#rsvp"
                 className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 py-2 bg-[#2D4739] text-white text-xs font-medium rounded-full hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0"
               >
-                Konfirmasi RSVP
+                {t.nav.rsvpCta}
               </a>
             </div>
           </div>
@@ -195,9 +202,9 @@ export default function App() {
               <div className="lg:col-span-6 flex flex-col justify-between py-1 sm:py-2 min-w-0">
                 <div>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-[#6B6A66]">
-                    <span className="text-[#2D4739] font-medium">Undangan Pernikahan</span>
+                    <span className="text-[#2D4739] font-medium">{t.hero.badge}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Jakarta</span>
+                    <span>{t.hero.city}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">31.12.2026 — 01.01.2027</span>
                   </div>
@@ -213,17 +220,12 @@ export default function App() {
                   <p className="mt-5 sm:mt-6 text-sm sm:text-base text-[#575652] leading-relaxed max-w-lg">
                     {invitedGuestName ? (
                       <>
-                        Kepada Yth.{' '}
-                        <span className="font-semibold text-[#141413]">{invitedGuestName}</span>,
-                        dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk
-                        merayakan awal perjalanan baru kami di penghujung 2026 dan awal 2027.
+                        {t.hero.guestGreetingPrefix}{' '}
+                        <span className="font-semibold text-[#141413]">{invitedGuestName}</span>,{' '}
+                        {t.hero.guestGreetingBody}
                       </>
                     ) : (
-                      <>
-                        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
-                        Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari
-                        pernikahan kami di Jakarta.
-                      </>
+                      t.hero.defaultBody
                     )}
                   </p>
                 </div>
@@ -231,14 +233,14 @@ export default function App() {
                 <div className="mt-10 pt-8 border-t border-[#E4E2DD]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#575652] mb-8">
                     <div>
-                      <p className="text-[#6B6A66]">Akad Nikah</p>
-                      <p className="mt-1 font-medium text-[#141413]">Kamis, 31 Desember 2026</p>
-                      <p className="mt-0.5">Masjid At-Tien, TMII</p>
+                      <p className="text-[#6B6A66]">{t.hero.akadLabel}</p>
+                      <p className="mt-1 font-medium text-[#141413]">{t.hero.akadDate}</p>
+                      <p className="mt-0.5">{t.hero.akadVenue}</p>
                     </div>
                     <div>
-                      <p className="text-[#6B6A66]">Resepsi Pernikahan</p>
-                      <p className="mt-1 font-medium text-[#141413]">Jumat, 1 Januari 2027</p>
-                      <p className="mt-0.5">Balai Sarbini Jakarta</p>
+                      <p className="text-[#6B6A66]">{t.hero.resepsiLabel}</p>
+                      <p className="mt-1 font-medium text-[#141413]">{t.hero.resepsiDate}</p>
+                      <p className="mt-0.5">{t.hero.resepsiVenue}</p>
                     </div>
                   </div>
 
@@ -247,13 +249,13 @@ export default function App() {
                       href="#rsvp"
                       className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] px-7 py-3 bg-[#141413] text-white text-sm font-medium rounded-full hover:bg-[#2D4739] transition-colors whitespace-nowrap shrink-0"
                     >
-                      Konfirmasi Kehadiran
+                      {t.hero.confirmCta}
                     </a>
                     <a
                       href="#acara"
                       className="inline-flex items-center min-h-[44px] text-sm font-medium text-[#2D4739] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                     >
-                      Lihat Jadwal &amp; Lokasi →
+                      {t.hero.scheduleCta}
                     </a>
                   </div>
                 </div>
@@ -270,10 +272,10 @@ export default function App() {
                   <div className="relative p-2.5 sm:p-3 bg-white border border-[#E4E2DD] rounded-t-[999px] rounded-b-[2.5rem] shadow-sm">
                     <div className="aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-[#EFECE6]">
                       <ResilientImage
-                        src={COUPLE_DATA.heroImage}
-                        alt={COUPLE_DATA.heroImageAlt}
+                        src={coupleData.heroImage}
+                        alt={coupleData.heroImageAlt}
                         fallbackTitle="Anna Susanna & Eko Susanto"
-                        fallbackSubtitle="31 Desember 2026 · 1 Januari 2027"
+                        fallbackSubtitle={t.hero.fallbackSubtitle}
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
@@ -292,7 +294,7 @@ export default function App() {
               Anna Susanna &amp; Eko Susanto
             </p>
             <p className="mt-1 text-[11px] text-[#575652] leading-relaxed">
-              Akad 31 Des 2026 (Masjid At-Tien) · Resepsi 1 Jan 2027 (Balai Sarbini)
+              {t.marquee.mobileSub}
             </p>
           </div>
           <div
@@ -302,11 +304,11 @@ export default function App() {
             <div className="animate-editorial-marquee">
               {[0, 1].map((dup) => (
                 <div key={dup} className="flex items-center gap-8 pr-8 whitespace-nowrap">
-                  <span>ANNA SUSANNA &amp; EKO SUSANTO</span>
+                  <span>{t.marquee.item1}</span>
                   <span>·</span>
-                  <span>AKAD 31 DESEMBER 2026 · MASJID AT-TIEN TMII</span>
+                  <span>{t.marquee.item2}</span>
                   <span>·</span>
-                  <span>RESEPSI 1 JANUARI 2027 · BALAI SARBINI JAKARTA</span>
+                  <span>{t.marquee.item3}</span>
                   <span>·</span>
                 </div>
               ))}
@@ -319,29 +321,29 @@ export default function App() {
               {/* Opening Prayer & Verse */}
               <div className="max-w-3xl mx-auto text-center pb-12 sm:pb-16 lg:pb-20 border-b border-[#E4E2DD] px-1 sm:px-0">
                 <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-4 sm:mb-5">
-                  Bismillahirrahmanirrahim
+                  {t.couple.bismillah}
                 </p>
                 <p
                   dir="rtl"
                   lang="ar"
                   className="font-editorial text-[clamp(1.2rem,5.4vw,1.875rem)] leading-[2.05] text-[#141413]"
                 >
-                  {COUPLE_DATA.quote.arabic}
+                  {coupleData.quote.arabic}
                 </p>
                 <p className="mt-5 sm:mt-6 font-editorial italic text-[clamp(1.05rem,4.3vw,1.5rem)] text-[#32312E] leading-relaxed text-balance">
-                  &ldquo;{COUPLE_DATA.quote.translation}&rdquo;
+                  &ldquo;{coupleData.quote.translation}&rdquo;
                 </p>
-                <p className="mt-4 text-xs text-[#6B6A66]">{COUPLE_DATA.quote.source}</p>
+                <p className="mt-4 text-xs text-[#6B6A66]">{coupleData.quote.source}</p>
               </div>
 
               {/* Couple Profiles in Sculpted Oval Cameo Medallions */}
               <div className="mt-14 sm:mt-20">
                 <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
                   <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-2.5">
-                    Mempelai Pengantin
+                    {t.couple.sectionEyebrow}
                   </p>
                   <h2 className="font-editorial text-[clamp(1.9rem,8vw,2.75rem)] text-[#141413] leading-tight text-balance">
-                    Dua Hati dalam Satu Ikatan
+                    {t.couple.sectionTitle}
                   </h2>
                 </div>
 
@@ -358,10 +360,10 @@ export default function App() {
                       <div className="relative p-2.5 sm:p-3 rounded-[999px] bg-white border border-[#E4E2DD] shadow-sm">
                         <div className="aspect-[4/5] w-full rounded-[999px] overflow-hidden bg-[#EFECE6]">
                           <ResilientImage
-                            src={COUPLE_DATA.bride.portrait}
-                            alt={COUPLE_DATA.bride.portraitAlt}
-                            fallbackTitle={COUPLE_DATA.bride.fullName}
-                            fallbackSubtitle={COUPLE_DATA.bride.parentLine}
+                            src={coupleData.bride.portrait}
+                            alt={coupleData.bride.portraitAlt}
+                            fallbackTitle={coupleData.bride.fullName}
+                            fallbackSubtitle={coupleData.bride.parentLine}
                             className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
                         </div>
@@ -370,16 +372,16 @@ export default function App() {
 
                     <div className="mt-7 sm:mt-8 max-w-sm">
                       <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium">
-                        Mempelai Wanita
+                        {t.couple.brideRole}
                       </p>
                       <h3 className="mt-2 font-editorial text-[clamp(2rem,8.5vw,2.85rem)] text-[#141413] tracking-tight leading-tight">
-                        {COUPLE_DATA.bride.fullName}
+                        {coupleData.bride.fullName}
                       </h3>
                       <p className="mt-2.5 text-sm font-medium text-[#32312E]">
-                        {COUPLE_DATA.bride.parentLine}
+                        {coupleData.bride.parentLine}
                       </p>
                       <p className="mt-3 text-sm text-[#575652] leading-relaxed">
-                        {COUPLE_DATA.bride.bio}
+                        {coupleData.bride.bio}
                       </p>
                     </div>
                   </article>
@@ -408,10 +410,10 @@ export default function App() {
                       <div className="relative p-2.5 sm:p-3 rounded-[999px] bg-white border border-[#E4E2DD] shadow-sm">
                         <div className="aspect-[4/5] w-full rounded-[999px] overflow-hidden bg-[#EFECE6]">
                           <ResilientImage
-                            src={COUPLE_DATA.groom.portrait}
-                            alt={COUPLE_DATA.groom.portraitAlt}
-                            fallbackTitle={COUPLE_DATA.groom.fullName}
-                            fallbackSubtitle={COUPLE_DATA.groom.parentLine}
+                            src={coupleData.groom.portrait}
+                            alt={coupleData.groom.portraitAlt}
+                            fallbackTitle={coupleData.groom.fullName}
+                            fallbackSubtitle={coupleData.groom.parentLine}
                             className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
                         </div>
@@ -420,16 +422,16 @@ export default function App() {
 
                     <div className="mt-7 sm:mt-8 max-w-sm">
                       <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium">
-                        Mempelai Pria
+                        {t.couple.groomRole}
                       </p>
                       <h3 className="mt-2 font-editorial text-[clamp(2rem,8.5vw,2.85rem)] text-[#141413] tracking-tight leading-tight">
-                        {COUPLE_DATA.groom.fullName}
+                        {coupleData.groom.fullName}
                       </h3>
                       <p className="mt-2.5 text-sm font-medium text-[#32312E]">
-                        {COUPLE_DATA.groom.parentLine}
+                        {coupleData.groom.parentLine}
                       </p>
                       <p className="mt-3 text-sm text-[#575652] leading-relaxed">
-                        {COUPLE_DATA.groom.bio}
+                        {coupleData.groom.bio}
                       </p>
                     </div>
                   </article>
@@ -443,14 +445,13 @@ export default function App() {
               >
                 <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
                   <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
-                    Cerita Kami
+                    {t.story.eyebrow}
                   </p>
                   <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
-                    Jejak Langkah Menuju Pelaminan
+                    {t.story.title}
                   </h2>
                   <p className="mt-3 text-sm sm:text-base text-[#575652] leading-relaxed">
-                    Setiap bab menyimpan kenangan kecil yang perlahan menuntun kami pada hari
-                    bahagia ini.
+                    {t.story.subtitle}
                   </p>
                 </div>
 
@@ -463,7 +464,7 @@ export default function App() {
                   />
 
                   <div className="space-y-12 sm:space-y-16 lg:space-y-20">
-                    {STORY_CHAPTERS.map((chapter, index) => {
+                    {storyChapters.map((chapter, index) => {
                       const isReversed = index % 2 === 1;
                       const frame = getStoryFrameClasses(chapter.frameShape);
 
@@ -552,19 +553,18 @@ export default function App() {
             <div className="max-w-6xl mx-auto">
               <div className="max-w-2xl pb-10 sm:pb-12 border-b border-[#D6D3CB]">
                 <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium mb-3">
-                  Save the Date
+                  {t.events.eyebrow}
                 </p>
                 <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-[#141413] leading-[1.08] text-balance">
-                  Rangkaian Acara &amp; Lokasi
+                  {t.events.title}
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-[#575652] leading-relaxed">
-                  Dua hari istimewa yang menyatukan akhir tahun 2026 dan awal tahun 2027 dalam
-                  kebahagiaan keluarga besar kami.
+                  {t.events.subtitle}
                 </p>
               </div>
 
               <div className="mt-10 sm:mt-12 space-y-8 sm:space-y-12">
-                {WEDDING_EVENTS.map((event, idx) => {
+                {weddingEvents.map((event, idx) => {
                   const venueFrameClass =
                     idx === 0
                       ? 'rounded-t-[6.5rem] sm:rounded-t-[8.5rem] rounded-b-[1.5rem]'
@@ -604,19 +604,19 @@ export default function App() {
 
                           <dl className="mt-6 sm:mt-7 space-y-4 text-sm border-t border-[#E4E2DD] pt-5 sm:pt-6">
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-4">
-                              <dt className="text-xs sm:text-sm text-[#6B6A66]">Hari &amp; Tanggal</dt>
+                              <dt className="text-xs sm:text-sm text-[#6B6A66]">{t.events.dayDateLabel}</dt>
                               <dd className="sm:col-span-2 font-medium text-[#141413]">
                                 {event.dayName}, {event.dateDisplay}
                               </dd>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-4">
-                              <dt className="text-xs sm:text-sm text-[#6B6A66]">Waktu</dt>
+                              <dt className="text-xs sm:text-sm text-[#6B6A66]">{t.events.timeLabel}</dt>
                               <dd className="sm:col-span-2 font-mono tabular-nums text-[#141413]">
                                 {event.timeDisplay}
                               </dd>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-4">
-                              <dt className="text-xs sm:text-sm text-[#6B6A66]">Lokasi</dt>
+                              <dt className="text-xs sm:text-sm text-[#6B6A66]">{t.events.venueLabel}</dt>
                               <dd className="sm:col-span-2 text-[#141413]">
                                 <span className="font-medium block">{event.venueName}</span>
                                 <span className="text-xs text-[#575652] leading-relaxed block mt-0.5">
@@ -625,7 +625,7 @@ export default function App() {
                               </dd>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-4">
-                              <dt className="text-xs sm:text-sm text-[#6B6A66]">Busana</dt>
+                              <dt className="text-xs sm:text-sm text-[#6B6A66]">{t.events.dressCodeLabel}</dt>
                               <dd className="sm:col-span-2 text-[#575652]">{event.dressCode}</dd>
                             </div>
                           </dl>
@@ -639,16 +639,16 @@ export default function App() {
                             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap"
                           >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
-                            <span>Petunjuk Google Maps</span>
+                            <span>{t.events.mapsCta}</span>
                           </a>
                           <a
-                            href={buildGoogleCalendarUrl(event)}
+                            href={buildLocalizedGoogleCalendarUrl(event, lang)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#E4E2DD] text-[#141413] text-xs font-medium hover:bg-[#FAF9F7] transition-colors whitespace-nowrap"
                           >
                             <CalendarPlus className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
-                            <span>Simpan ke Kalender</span>
+                            <span>{t.events.calendarCta}</span>
                           </a>
                         </div>
                       </div>
@@ -669,22 +669,21 @@ export default function App() {
           <WeddingGiftSection />
         </main>
 
-        {/* Quiet Editorial Footer with Mobile Safe Bottom Space for Floating Audio Button */}
+        {/* Quiet Editorial Footer with Mobile Safe Bottom Space for Floating Buttons */}
         <footer className="bg-[#141413] text-[#FAF9F7] pt-14 pb-24 sm:py-16 lg:py-20 px-4 sm:px-10">
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10">
             <div className="max-w-xl">
-              <p className="text-xs tracking-[0.18em] text-[#A8B5AD] mb-3">Terima Kasih</p>
+              <p className="text-xs tracking-[0.18em] text-[#A8B5AD] mb-3">{t.footer.thankYou}</p>
               <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-white leading-tight text-balance">
                 Anna Susanna &amp; Eko Susanto
               </h2>
               <p className="mt-4 text-sm text-white/75 leading-relaxed">
-                Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila
-                Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                {t.footer.message}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
-                <span>Keluarga Bapak Amir &amp; Ibu Wati</span>
+                <span>{t.footer.family1}</span>
                 <span aria-hidden="true">·</span>
-                <span>Keluarga Bapak Umar &amp; Ibu Wita</span>
+                <span>{t.footer.family2}</span>
               </div>
             </div>
 
@@ -693,17 +692,17 @@ export default function App() {
                 href="#beranda"
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-full border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
               >
-                Kembali ke Atas ↑
+                {t.footer.backToTop}
               </a>
             </div>
           </div>
 
           <div className="max-w-6xl mx-auto mt-10 sm:mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-white/55">
             <span className="leading-relaxed">
-              31 Desember 2026 · Masjid At-Tien TMII · 1 Januari 2027 · Balai Sarbini Jakarta
+              {t.footer.summaryLine}
             </span>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span>Undangan Pernikahan Eksklusif</span>
+              <span>{t.footer.exclusiveNote}</span>
               <span aria-hidden="true" className="text-white/25">
                 ·
               </span>
@@ -713,13 +712,16 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 min-h-[36px] text-white/45 hover:text-white/85 transition-colors cursor-pointer"
               >
                 <Lock className="w-3 h-3" aria-hidden="true" />
-                <span>Akses Tuan Rumah</span>
+                <span>{t.footer.hostAccess}</span>
               </button>
             </div>
           </div>
         </footer>
 
-        {/* Floating Music Controller */}
+        {/* Floating Language Switcher (Bottom-Left) */}
+        <LanguageSwitcher />
+
+        {/* Floating Music Controller (Bottom-Right) */}
         {isOpened && <MusicPlayer />}
 
         {/* PIN / Admin Google Verification for Host Link Generator */}

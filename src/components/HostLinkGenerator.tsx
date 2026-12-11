@@ -47,10 +47,13 @@ import {
 } from '../lib/googleDrive';
 import type { AttendanceStatus, SessionChoice, WishRecord } from './RsvpWishesSection';
 import {
-  buildPersonalizedInviteUrl,
-  buildWhatsAppInvitationMessage,
   PUBLIC_WEDDING_URL,
 } from '../lib/weddingData';
+import {
+  buildLocalizedInviteUrl,
+  buildLocalizedWhatsAppInvitationMessage,
+} from '../lib/weddingDataTranslations';
+import { SUPPORTED_LANGUAGES, type Language } from '../i18n/types';
 
 interface HostLinkGeneratorProps {
   onPreviewInvitation: (guestName?: string) => void;
@@ -102,6 +105,7 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
   // Single guest mode
   const [recipientName, setRecipientName] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
+  const [guestLang, setGuestLang] = useState<Language>('id');
   const [customMessage, setCustomMessage] = useState('');
   const [isEdited, setIsEdited] = useState(false);
 
@@ -219,13 +223,13 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
   };
 
   const singleUrl = useMemo(
-    () => buildPersonalizedInviteUrl(baseUrl, recipientName),
-    [baseUrl, recipientName],
+    () => buildLocalizedInviteUrl(baseUrl, recipientName, guestLang),
+    [baseUrl, recipientName, guestLang],
   );
 
   const generatedMessage = useMemo(
-    () => buildWhatsAppInvitationMessage(recipientName, singleUrl),
-    [recipientName, singleUrl],
+    () => buildLocalizedWhatsAppInvitationMessage(recipientName, singleUrl, guestLang),
+    [recipientName, singleUrl, guestLang],
   );
 
   const finalMessage = isEdited ? customMessage : generatedMessage;
@@ -241,8 +245,8 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
       .filter((line) => line.length > 0)
       .slice(0, 200)
       .map((name, idx) => {
-        const url = buildPersonalizedInviteUrl(baseUrl, name);
-        const message = buildWhatsAppInvitationMessage(name, url);
+        const url = buildLocalizedInviteUrl(baseUrl, name, guestLang);
+        const message = buildLocalizedWhatsAppInvitationMessage(name, url, guestLang);
         return {
           id: `${idx}-${name}`,
           name,
@@ -251,7 +255,7 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
           waHref: buildWhatsAppHref(message),
         };
       });
-  }, [bulkInput, baseUrl]);
+  }, [bulkInput, baseUrl, guestLang]);
 
   const copyText = async (id: string, text: string) => {
     try {
@@ -499,8 +503,34 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
               Format otomatis nama tamu:{' '}
               <span className="font-mono text-[#32312E]">
                 {(baseUrl.trim() || PUBLIC_WEDDING_URL).replace(/\/+$/, '')}/?to=Nama%20Tamu
+                {guestLang !== 'id' ? `&lang=${guestLang}` : ''}
               </span>
             </p>
+
+            <div className="mt-4 pt-4 border-t border-[#E4E2DD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs font-medium text-[#141413]">
+                Bahasa Undangan Tamu (untuk Link &amp; Pesan WA)
+              </span>
+              <div className="inline-flex items-center gap-1.5">
+                {SUPPORTED_LANGUAGES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => {
+                      setGuestLang(item.code);
+                      setIsEdited(false);
+                    }}
+                    className={`min-h-[36px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                      guestLang === item.code
+                        ? 'bg-[#2D4739] text-white border-[#2D4739]'
+                        : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 
