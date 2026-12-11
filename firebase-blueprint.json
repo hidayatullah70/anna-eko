@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "WishRsvp": {
+      "title": "Wedding RSVP and Guestbook Wish",
+      "description": "Public wedding RSVP attendance confirmation and congratulatory wish message submitted by an invited guest. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the invited guest or family."
+        },
+        "relationship": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Guest relationship to the bride or groom."
+        },
+        "attendance": {
+          "type": "string",
+          "enum": ["hadir", "tidak_hadir", "ragu"],
+          "description": "RSVP attendance confirmation status."
+        },
+        "guestCount": {
+          "type": "integer",
+          "description": "Number of attending guests (0 when tidak_hadir, 1-5 otherwise)."
+        },
+        "session": {
+          "type": "string",
+          "enum": ["akad", "resepsi", "keduanya", "tidak_hadir"],
+          "description": "Selected wedding session to attend."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500,
+          "description": "Congratulatory wish or prayer for the couple."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Explicit visibility flag for query-enforced public guestbook reads."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the authenticated guest who submitted this entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the wish was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the wish was last updated."
+        }
+      },
+      "required": [
+        "guestName",
+        "relationship",
+        "attendance",
+        "guestCount",
+        "session",
+        "message",
+        "visibility",
+        "authorId",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "Wedding Host Admin",
+      "description": "Authorized wedding host document for moderating guestbook entries.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["host", "admin"],
+          "description": "Admin role classification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": {
+        "$ref": "#/entities/WishRsvp"
+      },
+      "description": "Public wedding wishes and RSVP attendance confirmations."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Trusted host/admin records for guestbook moderation."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "The Wedding of Anna & Eko",
+  "description": "Undangan pernikahan digital interaktif Anna Susanna & Eko Susanto — Akad Nikah 31 Desember 2026 di Masjid At-Tien TMII & Resepsi 1 Januari 2027 di Balai Sarbini Jakarta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

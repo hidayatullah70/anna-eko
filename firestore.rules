@@ -1,0 +1,152 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'hidayatullah.ofc@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: WishRsvp (synchronized verbatim with firebase-blueprint.json)
+    function isValidWishRsvp(data) {
+      return data.keys().hasAll([
+        'guestName',
+        'relationship',
+        'attendance',
+        'guestCount',
+        'session',
+        'message',
+        'visibility',
+        'authorId',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'guestName',
+        'relationship',
+        'attendance',
+        'guestCount',
+        'session',
+        'message',
+        'visibility',
+        'authorId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.guestName is string
+      && data.guestName.size() >= 2
+      && data.guestName.size() <= 80
+      && data.relationship is string
+      && data.relationship.size() >= 2
+      && data.relationship.size() <= 50
+      && data.attendance in ['hadir', 'tidak_hadir', 'ragu']
+      && data.guestCount is int
+      && data.guestCount >= 0
+      && data.guestCount <= 5
+      && (data.attendance == 'tidak_hadir' ? data.guestCount == 0 : data.guestCount >= 1)
+      && data.session in ['akad', 'resepsi', 'keduanya', 'tidak_hadir']
+      && (data.attendance == 'tidak_hadir' ? data.session == 'tidak_hadir' : data.session != 'tidak_hadir')
+      && data.message is string
+      && data.message.size() >= 3
+      && data.message.size() <= 500
+      && data.visibility == 'public'
+      && isValidId(data.authorId)
+      && data.createdAt is timestamp
+      && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Public Wedding Wishes & RSVP Collection (Zero PII)
+    match /wishes/{wishId} {
+      // Query-enforced public reads: every read/list explicitly checks resource.data.visibility == 'public'
+      allow get: if isValidId(wishId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+
+      // Verified authenticated guests can submit their own RSVP & wish
+      allow create: if isVerifiedUser()
+        && isValidId(wishId)
+        && isValidWishRsvp(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && !('updatedAt' in incoming());
+
+      // Action-based update: author can update their own RSVP/wish content only; immutable fields locked
+      allow update: if isVerifiedUser()
+        && isValidId(wishId)
+        && isValidWishRsvp(incoming())
+        && (
+          (
+            existing().authorId == request.auth.uid
+            && incoming().authorId == existing().authorId
+            && incoming().createdAt == existing().createdAt
+            && incoming().visibility == existing().visibility
+            && 'updatedAt' in incoming()
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'guestName',
+              'relationship',
+              'attendance',
+              'guestCount',
+              'session',
+              'message',
+              'updatedAt'
+            ])
+          )
+          || (
+            isAdmin()
+            && incoming().authorId == existing().authorId
+            && incoming().createdAt == existing().createdAt
+            && incoming().visibility == existing().visibility
+            && 'updatedAt' in incoming()
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'guestName',
+              'relationship',
+              'attendance',
+              'guestCount',
+              'session',
+              'message',
+              'updatedAt'
+            ])
+          )
+        );
+
+      // Author or verified host admin can delete an entry
+      allow delete: if isVerifiedUser()
+        && isValidId(wishId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // Trusted Admin Registry (read-only for self/admin, strictly no client writes)
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

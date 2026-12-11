@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react';
+import { COUPLE_DATA } from '../lib/weddingData';
+
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  passed: boolean;
+}
+
+function calculateTimeLeft(targetIso: string): TimeLeft {
+  const diff = new Date(targetIso).getTime() - Date.now();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, passed: true };
+  }
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    passed: false,
+  };
+}
+
+export function CountdownStrip() {
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
+    calculateTimeLeft(COUPLE_DATA.targetDateIso),
+  );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setTimeLeft(calculateTimeLeft(COUPLE_DATA.targetDateIso));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const blocks = [
+    { label: 'Hari', value: String(timeLeft.days).padStart(2, '0') },
+    { label: 'Jam', value: String(timeLeft.hours).padStart(2, '0') },
+    { label: 'Menit', value: String(timeLeft.minutes).padStart(2, '0') },
+    { label: 'Detik', value: String(timeLeft.seconds).padStart(2, '0') },
+  ];
+
+  return (
+    <section
+      aria-label="Hitung mundur hari pernikahan"
+      className="border-y border-[#E4E2DD] bg-white"
+    >
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 lg:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p className="text-xs tracking-[0.16em] text-[#2D4739] font-medium">
+            Menuju Hari Bahagia
+          </p>
+          <p className="mt-1 font-editorial text-2xl sm:text-3xl text-[#141413]">
+            {timeLeft.passed ? 'Hari Bahagia Telah Tiba' : 'Kamis, 31 Desember 2026'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-4 gap-4 sm:gap-8">
+          {blocks.map((item) => (
+            <div key={item.label} className="text-left md:text-right">
+              <div className="font-mono tabular-nums text-2xl sm:text-4xl font-medium text-[#141413] tracking-tight">
+                {item.value}
+              </div>
+              <div className="text-xs text-[#6B6A66] mt-0.5">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
