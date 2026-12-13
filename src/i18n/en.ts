@@ -2,7 +2,7 @@ import type { TranslationDict } from './types';
 
 export const EN_TRANSLATIONS: TranslationDict = {
   meta: {
-    pageTitle: 'The Wedding of Anna & Eko — Dec 31, 2026 & Jan 1, 2027',
+    pageTitle: 'The Wedding of Cici & Nazi — Dec 31, 2026 & Jan 1, 2027',
   },
   switcher: {
     ariaLabel: 'Choose invitation language',
@@ -60,7 +60,7 @@ export const EN_TRANSLATIONS: TranslationDict = {
   },
   marquee: {
     mobileSub: 'Solemnization Dec 31, 2026 (Masjid At-Tien) · Reception Jan 1, 2027 (Balai Sarbini)',
-    item1: 'ANNA SUSANNA & EKO SUSANTO',
+    item1: 'CICI PRIHARTINI & NAZI RINALDI',
     item2: 'SOLEMNIZATION DEC 31, 2026 · MASJID AT-TIEN TMII',
     item3: 'RECEPTION JAN 1, 2027 · BALAI SARBINI JAKARTA',
   },
@@ -124,8 +124,8 @@ export const EN_TRANSLATIONS: TranslationDict = {
     relationLabel: 'Relationship to the Couple',
     relations: {
       'Sahabat & Kerabat': 'Friends & Relatives',
-      'Keluarga Mempelai Wanita': "Bride's Family (Anna)",
-      'Keluarga Mempelai Pria': "Groom's Family (Eko)",
+      'Keluarga Mempelai Wanita': "Bride's Family (Cici)",
+      'Keluarga Mempelai Pria': "Groom's Family (Nazi)",
       'Teman Kuliah': 'College Friends',
       'Rekan Kerja': 'Colleagues',
       'Tamu Kehormatan': 'Honored Guest',
@@ -150,8 +150,8 @@ export const EN_TRANSLATIONS: TranslationDict = {
     },
     guestCountLabel: 'Number of Guests',
     guestUnit: 'Guests',
-    messageLabel: 'Wishes & Prayers for Anna & Eko',
-    messagePlaceholder: 'Write your warmest wishes for Anna & Eko...',
+    messageLabel: 'Wishes & Prayers for Cici & Nazi',
+    messagePlaceholder: 'Write your warmest wishes for Cici & Nazi...',
     submitIdle: 'Send Wishes & RSVP',
     submitEdit: 'Save Changes',
     submitLoading: 'Sending...',
@@ -173,7 +173,7 @@ export const EN_TRANSLATIONS: TranslationDict = {
     loadingWishes: 'Loading guest wishes...',
     emptyTitle: 'No wishes in this category yet',
     emptySubtitle:
-      'Be the first to share your blessings and confirm your attendance for Anna & Eko.',
+      'Be the first to share your blessings and confirm your attendance for Cici & Nazi.',
     justNow: 'Just now',
     guestCountBadge: 'guests',
     editAria: 'Edit your wish',
@@ -216,8 +216,8 @@ export const EN_TRANSLATIONS: TranslationDict = {
     thankYou: 'Thank You',
     message:
       'It is a great honor and joy for our families if you are able to attend and share your blessings with us.',
-    family1: 'Family of Mr. Amir & Mrs. Wati',
-    family2: 'Family of Mr. Umar & Mrs. Wita',
+    family1: 'Family of Mr. Jumanto & Mrs. Warsih',
+    family2: 'Family of Mr. Nawawi & Mrs. Nurhayati',
     backToTop: 'Back to Top ↑',
     summaryLine: 'December 31, 2026 · Masjid At-Tien TMII · January 1, 2027 · Balai Sarbini Jakarta',
     exclusiveNote: 'Exclusive Wedding Invitation',

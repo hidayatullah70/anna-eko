@@ -12,7 +12,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Anna & Eko',
+  fallbackTitle = 'Cici & Nazi',
   fallbackSubtitle = '31 Des 2026 · 1 Jan 2027',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);

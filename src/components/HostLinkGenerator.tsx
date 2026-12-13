@@ -405,7 +405,7 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
         <div className="max-w-5xl mx-auto h-full px-4 sm:px-10 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="font-editorial text-xl sm:text-2xl font-semibold text-[#141413] leading-none truncate">
-              Anna &amp; Eko
+              Cici &amp; Nazi
             </p>
             <p className="text-[11px] text-[#6B6A66] mt-0.5 truncate">Panel Khusus Tuan Rumah</p>
           </div>

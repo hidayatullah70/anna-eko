@@ -30,7 +30,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-[#FAF9F7] text-[#141413] flex items-center justify-center px-6">
           <div className="max-w-md w-full border border-[#E4E2DD] bg-white p-8 text-center">
-            <p className="text-xs tracking-[0.2em] text-[#6B6A66] mb-3">ANNA &amp; EKO</p>
+            <p className="text-xs tracking-[0.2em] text-[#6B6A66] mb-3">CICI &amp; NAZI</p>
             <h1 className="font-editorial text-3xl text-[#141413] mb-3 text-balance">
               Maaf, terjadi kendala sementara
             </h1>

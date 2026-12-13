@@ -61,27 +61,27 @@ export interface StoryChapter {
 
 export const COUPLE_DATA = {
   bride: {
-    firstName: 'Anna',
-    fullName: 'Anna Susanna',
-    parentLine: 'Puteri dari Bapak Amir & Ibu Wati',
-    father: 'Bapak Amir',
-    mother: 'Ibu Wati',
+    firstName: 'Cici',
+    fullName: 'Cici Prihartini',
+    parentLine: 'Puteri dari Bapak Jumanto & Ibu Warsih',
+    father: 'Bapak Jumanto',
+    mother: 'Ibu Warsih',
     bio: 'Menemukan ketenangan dalam percakapan sederhana, kopi pagi, dan rencana masa depan yang dibangun dengan sabar.',
     portrait: '/src/assets/images/bride_portrait_anna_1796982994286.jpg',
-    portraitAlt: 'Potret pengantin wanita Anna Susanna dalam busana kebaya modern putih gading',
+    portraitAlt: 'Potret pengantin wanita Cici Prihartini dalam busana kebaya modern putih gading',
   },
   groom: {
-    firstName: 'Eko',
-    fullName: 'Eko Susanto',
-    parentLine: 'Putera dari Bapak Umar & Ibu Wita',
-    father: 'Bapak Umar',
-    mother: 'Ibu Wita',
+    firstName: 'Nazi',
+    fullName: 'Nazi Rinaldi',
+    parentLine: 'Putera dari Bapak Nawawi & Ibu Nurhayati',
+    father: 'Bapak Nawawi',
+    mother: 'Ibu Nurhayati',
     bio: 'Percaya bahwa rumah terbaik bukanlah sebuah tempat, melainkan seseorang yang memilih berjalan berdampingan setiap hari.',
     portrait: '/src/assets/images/groom_portrait_eko_1796983044039.jpg',
-    portraitAlt: 'Potret pengantin pria Eko Susanto mengenakan setelan jas arang klasik',
+    portraitAlt: 'Potret pengantin pria Nazi Rinaldi mengenakan setelan jas arang klasik',
   },
   heroImage: '/src/assets/images/hero_couple_editorial_1796983010722.jpg',
-  heroImageAlt: 'Potret editorial Anna Susanna dan Eko Susanto di aula arsitektur travertine',
+  heroImageAlt: 'Potret editorial Cici Prihartini dan Nazi Rinaldi di aula arsitektur travertine',
   targetDateIso: '2026-12-31T08:00:00+07:00',
   quote: {
     arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
@@ -137,7 +137,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     summary:
       'Berawal dari obrolan singkat di sebuah acara komunitas desain dan fotografi, percakapan yang semula formal perlahan berubah menjadi cerita panjang yang tak pernah kehabisan topik.',
     image: '/src/assets/images/story_first_meet_1796992063610.jpg',
-    imageAlt: 'Anna dan Eko berbincang hangat dengan secangkir kopi dan kamera film pada pertemuan pertama di Jakarta',
+    imageAlt: 'Cici dan Nazi berbincang hangat dengan secangkir kopi dan kamera film pada pertemuan pertama di Jakarta',
     frameShape: 'leaf',
   },
   {
@@ -148,7 +148,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     summary:
       'Melewati berbagai musim kesibukan, perjalanan lintas kota, dan diskusi keluarga yang hangat, kami menyadari bahwa keselarasan nilai hidup adalah fondasi paling berharga.',
     image: '/src/assets/images/story_growing_together_1796992069693.jpg',
-    imageAlt: 'Anna dan Eko berjalan bergandengan tangan di jalan setapak taman tropis saat senja keemasan',
+    imageAlt: 'Cici dan Nazi berjalan bergandengan tangan di jalan setapak taman tropis saat senja keemasan',
     frameShape: 'arch',
   },
   {
@@ -157,9 +157,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     location: 'Kediaman Keluarga',
     title: 'Lamaran & Restu Kedua Keluarga',
     summary:
-      'Di hadapan Bapak Amir & Ibu Wati serta Bapak Umar & Ibu Wita, niat baik kami disatukan dengan doa dan restu hangat dari keluarga besar.',
+      'Di hadapan Bapak Jumanto & Ibu Warsih serta Bapak Nawawi & Ibu Nurhayati, niat baik kami disatukan dengan doa dan restu hangat dari keluarga besar.',
     image: '/src/assets/images/story_engagement_day_1796992068293.jpg',
-    imageAlt: 'Momen lamaran hangat Anna dan Eko dalam busana kebaya dan batik senada bernuansa sage dan gading',
+    imageAlt: 'Momen lamaran hangat Cici dan Nazi dalam busana kebaya dan batik senada bernuansa sage dan gading',
     frameShape: 'capsule',
   },
   {
@@ -170,7 +170,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     summary:
       'Memilih 31 Desember 2026 untuk mengikat akad suci di Masjid At-Tien TMII, dan menyambut fajar 1 Januari 2027 bersama orang-orang tersayang di Balai Sarbini Jakarta.',
     image: '/src/assets/images/story_sacred_promise_1796992069867.jpg',
-    imageAlt: 'Anna dan Eko saling menatap penuh kasih di bawah lengkungan batu travertine menuju hari akad nikah',
+    imageAlt: 'Cici dan Nazi saling menatap penuh kasih di bawah lengkungan batu travertine menuju hari akad nikah',
     frameShape: 'dome',
   },
 ];
@@ -179,7 +179,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'editorial-main',
     src: '/src/assets/images/hero_couple_editorial_1796983010722.jpg',
-    alt: 'Anna Susanna dan Eko Susanto berdiri berdampingan di koridor batu travertine',
+    alt: 'Cici Prihartini dan Nazi Rinaldi berdiri berdampingan di koridor batu travertine',
     caption: 'Quiet Elegance — Sesi Editorial Utama',
     location: 'Jakarta · 35mm Film',
     category: 'mempelai',
@@ -189,7 +189,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'story-promise',
     src: '/src/assets/images/story_sacred_promise_1796992069867.jpg',
-    alt: 'Anna dan Eko berdiri bergandengan tangan di bawah gerbang batu saat senja',
+    alt: 'Cici dan Nazi berdiri bergandengan tangan di bawah gerbang batu saat senja',
     caption: 'Janji Suci di Penghujung Tahun',
     location: 'Golden Twilight · 35mm Film',
     category: 'cerita',
@@ -197,20 +197,20 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'anna-detail',
+    id: 'cici-detail',
     src: '/src/assets/images/bride_portrait_anna_1796982994286.jpg',
-    alt: 'Anna Susanna memegang buket bunga calla lily putih di dekat jendela',
-    caption: 'Anna Susanna — Modern Ivory Kebaya',
+    alt: 'Cici Prihartini memegang buket bunga calla lily putih di dekat jendela',
+    caption: 'Cici Prihartini — Modern Ivory Kebaya',
     location: 'Potret Mempelai Wanita',
     category: 'mempelai',
     silhouette: 'oval',
     aspect: 'portrait',
   },
   {
-    id: 'eko-detail',
+    id: 'nazi-detail',
     src: '/src/assets/images/groom_portrait_eko_1796983044039.jpg',
-    alt: 'Eko Susanto dalam balutan jas arang dan korsase anggrek putih',
-    caption: 'Eko Susanto — Bespoke Charcoal Suit',
+    alt: 'Nazi Rinaldi dalam balutan jas arang dan korsase anggrek putih',
+    caption: 'Nazi Rinaldi — Bespoke Charcoal Suit',
     location: 'Potret Mempelai Pria',
     category: 'mempelai',
     silhouette: 'oval',
@@ -219,7 +219,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'courtyard-walk',
     src: '/src/assets/images/gallery_couple_walk_1796983015876.jpg',
-    alt: 'Anna dan Eko berjalan bergandengan tangan di halaman berarsitektur modern',
+    alt: 'Cici dan Nazi berjalan bergandengan tangan di halaman berarsitektur modern',
     caption: 'Golden Hour Walk',
     location: 'Courtyard Botanical · 35mm Film',
     category: 'mempelai',
@@ -229,7 +229,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'story-lamaran',
     src: '/src/assets/images/story_engagement_day_1796992068293.jpg',
-    alt: 'Prosesi lamaran hangat Anna dan Eko bersama keluarga besar',
+    alt: 'Prosesi lamaran hangat Cici dan Nazi bersama keluarga besar',
     caption: 'Hari Lamaran & Restu Keluarga',
     location: 'Jakarta · 2026',
     category: 'cerita',
@@ -239,7 +239,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'story-meet',
     src: '/src/assets/images/story_first_meet_1796992063610.jpg',
-    alt: 'Pertemuan pertama Anna dan Eko di ruang kopi dan galeri seni Jakarta',
+    alt: 'Pertemuan pertama Cici dan Nazi di ruang kopi dan galeri seni Jakarta',
     caption: 'Awal Cerita & Secangkir Kopi',
     location: 'Jakarta Selatan · 2022',
     category: 'cerita',
@@ -249,7 +249,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'story-grow',
     src: '/src/assets/images/story_growing_together_1796992069693.jpg',
-    alt: 'Anna dan Eko menyusuri taman rindang di sore hari',
+    alt: 'Cici dan Nazi menyusuri taman rindang di sore hari',
     caption: 'Langkah Seiring Waktu',
     location: 'Perjalanan Bersama · 2024',
     category: 'cerita',
@@ -280,35 +280,35 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 
 export const BANK_ACCOUNTS: BankAccountInfo[] = [
   {
-    id: 'bca-anna',
+    id: 'bca-cici',
     bankName: 'Bank Central Asia (BCA)',
     bankShort: 'BCA',
     accountNumber: '5480 2918 47',
     accountNumberClean: '5480291847',
-    accountHolder: 'Anna Susanna',
+    accountHolder: 'Cici Prihartini',
     branch: 'KCP Sudirman Jakarta',
-    qrisLabel: 'QRIS Transfer · Anna Susanna (BCA)',
-    qrisPayload: '00020101021126570011ID.CO.BCA.WWW011893600014005480291847020954802918470303UMI5204599953033605802ID5912ANNA SUSANNA6007JAKARTA6105121906304A1B2',
+    qrisLabel: 'QRIS Transfer · Cici Prihartini (BCA)',
+    qrisPayload: '00020101021126570011ID.CO.BCA.WWW011893600014005480291847020954802918470303UMI5204599953033605802ID5915CICI PRIHARTINI6007JAKARTA6105121906304A1B2',
   },
   {
-    id: 'mandiri-eko',
+    id: 'mandiri-nazi',
     bankName: 'Bank Mandiri',
     bankShort: 'MANDIRI',
     accountNumber: '1240 0098 7654 3',
     accountNumberClean: '1240009876543',
-    accountHolder: 'Eko Susanto',
+    accountHolder: 'Nazi Rinaldi',
     branch: 'KC Jakarta Semanggi',
-    qrisLabel: 'QRIS Transfer · Eko Susanto (Mandiri)',
-    qrisPayload: '00020101021126590014ID.CO.MANDIRI.WWW0118936000081240009876543021312400098765430303UMI5204599953033605802ID5911EKO SUSANTO6007JAKARTA6105129306304C3D4',
+    qrisLabel: 'QRIS Transfer · Nazi Rinaldi (Mandiri)',
+    qrisPayload: '00020101021126590014ID.CO.MANDIRI.WWW0118936000081240009876543021312400098765430303UMI5204599953033605802ID5912NAZI RINALDI6007JAKARTA6105129306304C3D4',
   },
 ];
 
 export function buildGoogleCalendarUrl(event: WeddingEventItem): string {
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: `${event.title} — Anna Susanna & Eko Susanto`,
+    text: `${event.title} — ${COUPLE_DATA.bride.fullName} & ${COUPLE_DATA.groom.fullName}`,
     dates: `${event.isoStart}/${event.isoEnd}`,
-    details: `Undangan ${event.title} Anna Susanna (Puteri Bpk. Amir & Ibu Wati) & Eko Susanto (Putera Bpk. Umar & Ibu Wita). Dress code: ${event.dressCode}.`,
+    details: `Undangan ${event.title} ${COUPLE_DATA.bride.fullName} (${COUPLE_DATA.bride.parentLine}) & ${COUPLE_DATA.groom.fullName} (${COUPLE_DATA.groom.parentLine}). Dress code: ${event.dressCode}.`,
     location: `${event.venueName}, ${event.venueAddress}`,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -333,11 +333,11 @@ export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: stri
     `Assalamu'alaikum Warahmatullahi Wabarakatuh.`,
     `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:`,
     ``,
-    `*Anna Susanna*`,
-    `Puteri dari Bpk. Amir & Ibu Wati`,
+    `*${COUPLE_DATA.bride.fullName}*`,
+    `${COUPLE_DATA.bride.parentLine}`,
     `&`,
-    `*Eko Susanto*`,
-    `Putera dari Bpk. Umar & Ibu Wita`,
+    `*${COUPLE_DATA.groom.fullName}*`,
+    `${COUPLE_DATA.groom.parentLine}`,
     ``,
     `• *Akad Nikah*: Kamis, 31 Desember 2026 (08.00 – 10.30 WIB)`,
     `  Masjid At-Tien, Taman Mini Indonesia Indah`,
@@ -351,6 +351,6 @@ export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: stri
     ``,
     `Wassalamu'alaikum Warahmatullahi Wabarakatuh.`,
     `Kami yang berbahagia,`,
-    `*Anna & Eko*`,
+    `*${COUPLE_DATA.bride.firstName} & ${COUPLE_DATA.groom.firstName}*`,
   ].join('\n');
 }

@@ -2,7 +2,7 @@ import type { TranslationDict } from './types';
 
 export const ZH_TRANSLATIONS: TranslationDict = {
   meta: {
-    pageTitle: 'Anna 與 Eko 的婚禮邀請 — 2026年12月31日 & 2027年1月1日',
+    pageTitle: 'Cici 與 Nazi 的婚禮邀請 — 2026年12月31日 & 2027年1月1日',
   },
   switcher: {
     ariaLabel: '選擇邀請函語言',
@@ -59,7 +59,7 @@ export const ZH_TRANSLATIONS: TranslationDict = {
   },
   marquee: {
     mobileSub: '證婚 2026/12/31 (Masjid At-Tien) · 喜宴 2027/01/01 (Balai Sarbini)',
-    item1: 'ANNA SUSANNA & EKO SUSANTO',
+    item1: 'CICI PRIHARTINI & NAZI RINALDI',
     item2: '證婚儀式 2026年12月31日 · MASJID AT-TIEN TMII',
     item3: '結婚喜宴 2027年1月1日 · BALAI SARBINI 雅加達',
   },
@@ -119,8 +119,8 @@ export const ZH_TRANSLATIONS: TranslationDict = {
     relationLabel: '與新人的關係',
     relations: {
       'Sahabat & Kerabat': '摯友與親友',
-      'Keluarga Mempelai Wanita': '新娘家屬 (Anna)',
-      'Keluarga Mempelai Pria': '新郎家屬 (Eko)',
+      'Keluarga Mempelai Wanita': '新娘家屬 (Cici)',
+      'Keluarga Mempelai Pria': '新郎家屬 (Nazi)',
       'Teman Kuliah': '大學同學',
       'Rekan Kerja': '職場同事',
       'Tamu Kehormatan': '特邀貴賓',
@@ -145,8 +145,8 @@ export const ZH_TRANSLATIONS: TranslationDict = {
     },
     guestCountLabel: '出席人數',
     guestUnit: '位賓客',
-    messageLabel: '給 Anna 與 Eko 的祝福與祈願',
-    messagePlaceholder: '寫下您對 Anna 與 Eko 新婚旅程的美好祝福...',
+    messageLabel: '給 Cici 與 Nazi 的祝福與祈願',
+    messagePlaceholder: '寫下您對 Cici 與 Nazi 新婚旅程的美好祝福...',
     submitIdle: '送出祝福與回覆',
     submitEdit: '儲存修改',
     submitLoading: '傳送中...',
@@ -167,7 +167,7 @@ export const ZH_TRANSLATIONS: TranslationDict = {
     filterTitip: '線上祝福',
     loadingWishes: '正在載入親友祝福...',
     emptyTitle: '此分類尚無祝福留言',
-    emptySubtitle: '成為第一位為 Anna 與 Eko 獻上祝福並回覆出席的貴賓吧！',
+    emptySubtitle: '成為第一位為 Cici 與 Nazi 獻上祝福並回覆出席的貴賓吧！',
     justNow: '剛剛',
     guestCountBadge: '位賓客',
     editAria: '編輯您的祝福',
@@ -209,8 +209,8 @@ export const ZH_TRANSLATIONS: TranslationDict = {
   footer: {
     thankYou: '誠摯感謝',
     message: '承蒙您的蒞臨與祝福，令我們兩家人倍感榮幸與溫暖。',
-    family1: 'Amir 先生暨 Wati 女士 闔府',
-    family2: 'Umar 先生暨 Wita 女士 闔府',
+    family1: 'Jumanto 先生暨 Warsih 女士 闔府',
+    family2: 'Nawawi 先生暨 Nurhayati 女士 闔府',
     backToTop: '返回頂部 ↑',
     summaryLine: '2026年12月31日 · Masjid At-Tien TMII · 2027年1月1日 · 雅加達 Balai Sarbini',
     exclusiveNote: '專屬電子婚禮請柬',

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Disc3, Pause, Play, Upload, Volume2, VolumeX, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Disc3, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { weddingAudio } from '../lib/audioEngine';
 
@@ -7,20 +7,12 @@ export function MusicPlayer() {
   const { t } = useLanguage();
   const [state, setState] = useState(() => weddingAudio.getState());
   const [panelOpen, setPanelOpen] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     return weddingAudio.subscribe(() => {
       setState(weddingAudio.getState());
     });
   }, []);
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    await weddingAudio.loadLocalAudioFile(file);
-    e.target.value = '';
-  };
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
@@ -75,24 +67,6 @@ export function MusicPlayer() {
               aria-label={t.music.volumeAria}
               className="w-full accent-[#2D4739] cursor-pointer"
             />
-          </div>
-
-          <div className="mt-3 pt-3 border-t border-[#E4E2DD]">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="audio/mpeg,audio/mp3,audio/*"
-              onChange={(e) => void handleFileChange(e)}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 border border-[#E4E2DD] text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <Upload className="w-3.5 h-3.5 text-[#2D4739]" />
-              <span>{t.music.changeFile}</span>
-            </button>
           </div>
         </div>
       )}

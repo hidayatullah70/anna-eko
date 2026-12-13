@@ -1,6 +1,6 @@
 import type { WishRecord } from '../components/RsvpWishesSection';
 
-export const DRIVE_RSVP_FILENAME = 'Rekap RSVP & Ucapan — Anna & Eko';
+export const DRIVE_RSVP_FILENAME = 'Rekap RSVP & Ucapan — Cici & Nazi';
 
 export interface DriveFileInfo {
   id: string;
@@ -77,7 +77,7 @@ export function downloadRsvpCsvFile(wishes: WishRecord[]): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'rekap-rsvp-anna-eko.csv';
+  link.download = 'rekap-rsvp-cici-nazi.csv';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

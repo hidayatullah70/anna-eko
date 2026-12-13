@@ -145,7 +145,7 @@ export default function App() {
               href="#beranda"
               className="font-editorial text-[clamp(1.2rem,5vw,1.5rem)] font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0"
             >
-              Anna &amp; Eko
+              {coupleData.bride.firstName} &amp; {coupleData.groom.firstName}
             </a>
 
             <nav
@@ -210,11 +210,11 @@ export default function App() {
                   </div>
 
                   <h1 className="mt-5 sm:mt-6 font-editorial text-[clamp(2.35rem,10vw,4.75rem)] leading-[1.03] tracking-tight text-[#141413] text-balance">
-                    Anna Susanna
+                    {coupleData.bride.fullName}
                     <span className="block italic font-normal text-[#2D4739] text-[0.7em] my-1">
                       &amp;
                     </span>
-                    Eko Susanto
+                    {coupleData.groom.fullName}
                   </h1>
 
                   <p className="mt-5 sm:mt-6 text-sm sm:text-base text-[#575652] leading-relaxed max-w-lg">
@@ -274,7 +274,7 @@ export default function App() {
                       <ResilientImage
                         src={coupleData.heroImage}
                         alt={coupleData.heroImageAlt}
-                        fallbackTitle="Anna Susanna & Eko Susanto"
+                        fallbackTitle={`${coupleData.bride.fullName} & ${coupleData.groom.fullName}`}
                         fallbackSubtitle={t.hero.fallbackSubtitle}
                         className="w-full h-full object-cover object-top"
                       />
@@ -291,7 +291,7 @@ export default function App() {
           {/* Mobile-Safe Editorial Summary Divider (Zero Text Clipping) + Edge-Masked Desktop Marquee */}
           <div className="md:hidden border-b border-[#E4E2DD] bg-[#F2F1EE] px-4 py-3.5 text-center">
             <p className="text-[11px] tracking-[0.14em] font-medium text-[#141413]">
-              Anna Susanna &amp; Eko Susanto
+              {coupleData.bride.fullName} &amp; {coupleData.groom.fullName}
             </p>
             <p className="mt-1 text-[11px] text-[#575652] leading-relaxed">
               {t.marquee.mobileSub}
@@ -675,7 +675,7 @@ export default function App() {
             <div className="max-w-xl">
               <p className="text-xs tracking-[0.18em] text-[#A8B5AD] mb-3">{t.footer.thankYou}</p>
               <h2 className="font-editorial text-[clamp(2rem,8.5vw,3rem)] text-white leading-tight text-balance">
-                Anna Susanna &amp; Eko Susanto
+                {coupleData.bride.fullName} &amp; {coupleData.groom.fullName}
               </h2>
               <p className="mt-4 text-sm text-white/75 leading-relaxed">
                 {t.footer.message}

@@ -33,11 +33,11 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
               {t.cover.eyebrow}
             </p>
             <h1 className="font-editorial text-[clamp(2.35rem,10.5vw,5.25rem)] leading-[0.98] tracking-tight text-[#141413] text-balance">
-              Anna Susanna
+              {coupleData.bride.fullName}
               <span className="block italic font-normal text-[#2D4739] my-1 text-[0.72em]">
                 &amp;
               </span>
-              Eko Susanto
+              {coupleData.groom.fullName}
             </h1>
 
             <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#E4E2DD] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#575652]">
@@ -92,13 +92,15 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
                 <ResilientImage
                   src={coupleData.heroImage}
                   alt={coupleData.heroImageAlt}
-                  fallbackTitle="Anna & Eko"
+                  fallbackTitle={`${coupleData.bride.firstName} & ${coupleData.groom.firstName}`}
                   fallbackSubtitle={t.cover.fallbackSubtitle}
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:hidden" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 text-white lg:hidden">
-                  <span className="font-editorial text-xl sm:text-2xl italic">Anna &amp; Eko</span>
+                  <span className="font-editorial text-xl sm:text-2xl italic">
+                    {coupleData.bride.firstName} &amp; {coupleData.groom.firstName}
+                  </span>
                   <span className="text-[11px] sm:text-xs font-mono tabular-nums">31.12.26 — 01.01.27</span>
                 </div>
               </div>

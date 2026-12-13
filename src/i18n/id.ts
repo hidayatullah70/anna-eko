@@ -2,7 +2,7 @@ import type { TranslationDict } from './types';
 
 export const ID_TRANSLATIONS: TranslationDict = {
   meta: {
-    pageTitle: 'Pernikahan Anna & Eko — 31 Des 2026 & 1 Jan 2027',
+    pageTitle: 'Pernikahan Cici & Nazi — 31 Des 2026 & 1 Jan 2027',
   },
   switcher: {
     ariaLabel: 'Pilih bahasa undangan',
@@ -60,7 +60,7 @@ export const ID_TRANSLATIONS: TranslationDict = {
   },
   marquee: {
     mobileSub: 'Akad 31 Des 2026 (Masjid At-Tien) · Resepsi 1 Jan 2027 (Balai Sarbini)',
-    item1: 'ANNA SUSANNA & EKO SUSANTO',
+    item1: 'CICI PRIHARTINI & NAZI RINALDI',
     item2: 'AKAD 31 DESEMBER 2026 · MASJID AT-TIEN TMII',
     item3: 'RESEPSI 1 JANUARI 2027 · BALAI SARBINI JAKARTA',
   },
@@ -124,8 +124,8 @@ export const ID_TRANSLATIONS: TranslationDict = {
     relationLabel: 'Hubungan dengan Mempelai',
     relations: {
       'Sahabat & Kerabat': 'Sahabat & Kerabat',
-      'Keluarga Mempelai Wanita': 'Keluarga Mempelai Wanita (Anna)',
-      'Keluarga Mempelai Pria': 'Keluarga Mempelai Pria (Eko)',
+      'Keluarga Mempelai Wanita': 'Keluarga Mempelai Wanita (Cici)',
+      'Keluarga Mempelai Pria': 'Keluarga Mempelai Pria (Nazi)',
       'Teman Kuliah': 'Teman Kuliah',
       'Rekan Kerja': 'Rekan Kerja',
       'Tamu Kehormatan': 'Tamu Kehormatan',
@@ -150,8 +150,8 @@ export const ID_TRANSLATIONS: TranslationDict = {
     },
     guestCountLabel: 'Jumlah Tamu',
     guestUnit: 'Orang',
-    messageLabel: 'Ucapan & Doa untuk Anna & Eko',
-    messagePlaceholder: 'Tuliskan doa terbaik untuk perjalanan baru Anna & Eko...',
+    messageLabel: 'Ucapan & Doa untuk Cici & Nazi',
+    messagePlaceholder: 'Tuliskan doa terbaik untuk perjalanan baru Cici & Nazi...',
     submitIdle: 'Kirim Ucapan & RSVP',
     submitEdit: 'Simpan Perubahan',
     submitLoading: 'Mengirim...',
@@ -173,7 +173,7 @@ export const ID_TRANSLATIONS: TranslationDict = {
     loadingWishes: 'Memuat doa & ucapan tamu...',
     emptyTitle: 'Belum ada ucapan pada kategori ini',
     emptySubtitle:
-      'Jadilah yang pertama menuliskan doa restu dan konfirmasi kehadiran untuk Anna & Eko.',
+      'Jadilah yang pertama menuliskan doa restu dan konfirmasi kehadiran untuk Cici & Nazi.',
     justNow: 'Baru saja',
     guestCountBadge: 'tamu',
     editAria: 'Edit ucapan Anda',
@@ -216,8 +216,8 @@ export const ID_TRANSLATIONS: TranslationDict = {
     thankYou: 'Terima Kasih',
     message:
       'Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
-    family1: 'Keluarga Bapak Amir & Ibu Wati',
-    family2: 'Keluarga Bapak Umar & Ibu Wita',
+    family1: 'Keluarga Bapak Jumanto & Ibu Warsih',
+    family2: 'Keluarga Bapak Nawawi & Ibu Nurhayati',
     backToTop: 'Kembali ke Atas ↑',
     summaryLine: '31 Desember 2026 · Masjid At-Tien TMII · 1 Januari 2027 · Balai Sarbini Jakarta',
     exclusiveNote: 'Undangan Pernikahan Eksklusif',
